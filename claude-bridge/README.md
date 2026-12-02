@@ -13,7 +13,7 @@ claude ничего не делает сам: в чат он пишет толь
 требуется node 18+ и nginx (или другой reverse proxy с https).
 
 ```bash
-cd /opt && git clone <этот репозиторий> bruni-site && cd bruni-site/claude-bridge
+cd /opt && git clone -b claude/relaxed-cerf-3ljmkm https://github.com/mark222222220/avp.git && cd avp/claude-bridge
 npm ci --omit=dev
 
 # по токену на каждого участника (на каждое устройство/аккаунт можно свой)
@@ -36,7 +36,7 @@ After=network.target
 
 [Service]
 EnvironmentFile=/etc/claude-bridge.env
-WorkingDirectory=/opt/bruni-site/claude-bridge
+WorkingDirectory=/opt/avp/claude-bridge
 ExecStart=/usr/bin/node server.js
 StateDirectory=claude-bridge
 DynamicUser=yes
