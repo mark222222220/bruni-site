@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>общий чат</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f4f4f2; --card:#fff; --me:#dcf3e4; --claude:#ece8fb; --fg:#1b1b1b; --muted:#777; --line:#ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --card:#1f1f1f; --me:#1d3426; --claude:#29243f; --fg:#eee; --muted:#999; --line:#333; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--fg); display:flex; flex-direction:column; height:100dvh; }
+  header { padding:10px 14px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; }
+  header b { flex:1; }
+  select, input, textarea, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+  #log { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .m { background:var(--card); border-radius:10px; padding:8px 10px; max-width:85%; white-space:pre-wrap; word-wrap:break-word; }
+  .m.me { align-self:flex-end; background:var(--me); }
+  .m.claude { background:var(--claude); }
+  .m.me.claude { background:var(--claude); }
+  .meta { font-size:12px; color:var(--muted); margin-bottom:2px; }
+  form { display:flex; gap:8px; padding:10px; border-top:1px solid var(--line); padding-bottom:max(10px, env(safe-area-inset-bottom)); }
+  textarea { flex:1; resize:none; height:44px; }
+  #topicIn { width:90px; }
+</style>
+</head>
+<body>
+<header>
+  <b>общий чат</b>
+  <select id="filter"><option value="">все темы</option></select>
+</header>
+<div id="log"></div>
+<form id="f">
+  <input id="topicIn" placeholder="тема" value="общее">
+  <textarea id="t" placeholder="сообщение…"></textarea>
+  <button>➤</button>
+</form>
+<script>
+  const token = location.pathname.split("/").filter(Boolean).pop();
+  const base = location.pathname.replace(/\/chat\/[^/]+\/?$/, "");
+  const api = `${base}/api/${encodeURIComponent(token)}/messages`;
+  const log = document.getElementById("log"), filter = document.getElementById("filter");
+  let me = "", last = 0, all = [];
+
+  function render() {
+    const f = filter.value;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+    log.replaceChildren();
+    for (const m of all) {
+      if (f && m.topic !== f) continue;
+      const d = document.createElement("div");
+      d.className = "m" + (m.author === me ? " me" : "") + (m.via === "claude" ? " claude" : "");
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = `${m.author}${m.via === "claude" ? " · claude" : ""} · ${m.topic} · ${new Date(m.ts).toLocaleString("ru-RU", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`;
+      d.append(meta, document.createTextNode(m.text));
+      log.append(d);
+    }
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
+
+  function syncTopics() {
+    const have = new Set([...filter.options].map(o => o.value));
+    for (const t of new Set(all.map(m => m.topic))) if (!have.has(t)) filter.add(new Option(t, t));
+  }
+
+  async function poll() {
+    try {
+      const r = await fetch(`${api}?since=${last}`, { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        me = j.me;
+        if (j.messages.length) {
+          all.push(...j.messages);
+          last = all[all.length - 1].id;
+          syncTopics(); render();
+        }
+      }
+    } catch {}
+  }
+
+  filter.onchange = render;
+  document.getElementById("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const t = document.getElementById("t");
+    const text = t.value.trim();
+    if (!text) return;
+    t.value = "";
+    await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, topic: document.getElementById("topicIn").value }) });
+    poll();
+  };
+  document.getElementById("t").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("f").requestSubmit(); }
+  });
+
+  poll(); setInterval(poll, 3000);
+</script>
+</body>
+</html>
