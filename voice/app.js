@@ -1,4 +1,4 @@
-import { Orb } from './orb.js?v=1796404600';
+import { Orb } from './orb.js?v=1796404888';
 
 // ---------- настройки ----------
 const CLAUDE_MODEL = 'claude-sonnet-5-5';
@@ -13,7 +13,17 @@ const SYSTEM_PROMPT = [
   'никакого markdown, списков, заголовков, эмодзи, ссылок и кода - только обычная речь.',
   'числа, даты и единицы пиши так, как их произносят вслух.',
   'если вопрос непонятен или распознан криво - просто переспроси.',
+  'у тебя есть поиск в интернете: для погоды, новостей, курсов, расписаний и всего свежего сначала ищи, а не гадай.',
+  'найденное перескажи своими словами в одно-два предложения, без ссылок, названий сайтов и "согласно источнику".',
 ].join(' ');
+
+// контекст, который меняется: дата, время, город. отдельным блоком после постоянного промпта.
+function contextNote() {
+  const now = new Date().toLocaleString('ru-RU', { dateStyle: 'full', timeStyle: 'short' });
+  const city = keys?.city ? ` пользователь в городе ${keys.city}.` : '';
+  return `сейчас ${now}, часовой пояс ${TZ}.${city}`;
+}
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow';
 
 const STATUS = { idle: 'нажми на шар', listening: 'слушаю', thinking: 'думаю', speaking: 'говорю' };
 const MIN_RECORDING_MS = 350;
@@ -44,7 +54,7 @@ function placeUi() {
   app.style.setProperty('--orb-r', `${g.radius}px`);
 }
 placeUi();
-window.addEventListener('resize', placeUi);
+orb.onFrame = placeUi; // шар двигается - статус едет за ним
 
 // ---------- ключи: только localStorage этого браузера ----------
 const KEY = 'golos.keys.v1';
@@ -56,6 +66,7 @@ function openKeys() {
   keysForm.anthropic.value = keys?.anthropic ?? '';
   keysForm.eleven.value = keys?.eleven ?? '';
   keysForm.voice.value = keys?.voice ?? '';
+  keysForm.city.value = keys?.city ?? '';
   keysDlg.showModal();
 }
 keysForm.addEventListener('submit', () => {
@@ -63,6 +74,7 @@ keysForm.addEventListener('submit', () => {
     anthropic: keysForm.anthropic.value.trim(),
     eleven: keysForm.eleven.value.trim(),
     voice: keysForm.voice.value.trim(),
+    city: keysForm.city.value.trim(),
   };
   localStorage.setItem(KEY, JSON.stringify(keys));
   const warn = [];
@@ -97,6 +109,7 @@ function renderCard() {
   const showCard = has && (!folded || errorEl.textContent);
   cardEl.hidden = !showCard;
   unfoldEl.hidden = !(has && folded && !errorEl.textContent);
+  orb.setCompact(showCard);
 }
 function showError(msg) {
   errorEl.textContent = msg;
@@ -357,8 +370,13 @@ function trim(list) {
   return out;
 }
 
-async function askClaude(text) {
-  const messages = trim([...history, { role: 'user', content: text }]);
+async function callClaude(messages) {
+  const webSearch = {
+    type: 'web_search_20260209',
+    name: 'web_search',
+    max_uses: 3,
+    user_location: { type: 'approximate', timezone: TZ, ...(keys.city ? { city: keys.city } : {}) },
+  };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -370,27 +388,50 @@ async function askClaude(text) {
     },
     body: JSON.stringify({
       model: CLAUDE_MODEL,
-      max_tokens: 1024,
-      system: SYSTEM_PROMPT,
+      max_tokens: 2048,
+      system: [
+        { type: 'text', text: SYSTEM_PROMPT },
+        { type: 'text', text: contextNote() },
+      ],
       messages,
+      tools: [webSearch],                 // поиск в интернете: работает на стороне anthropic
       output_config: { effort: 'low' },   // голосом болтаем - важна скорость
       fallbacks: 'default',               // откажет основная модель - ответит запасная
     }),
   });
   if (!res.ok) throw new Error(`claude: ${await failText(res)}`);
-  const msg = await res.json();
+  return res.json();
+}
+
+async function askClaude(text) {
+  const messages = trim([...history, { role: 'user', content: text }]);
+  let msg = await callClaude(messages);
+  // долгий поиск сервер может поставить на паузу - тогда просто продолжаем тот же ответ
+  let turn = messages;
+  for (let i = 0; i < 3 && msg.stop_reason === 'pause_turn'; i++) {
+    turn = [...turn, { role: 'assistant', content: msg.content }];
+    msg = await callClaude(turn);
+  }
+
   let reply;
   if (msg.stop_reason === 'refusal') {
     reply = 'слушай, на это я отвечать не буду. давай о чём-нибудь другом.';
   } else {
-    reply = (msg.content ?? [])
+    const blocks = msg.content ?? [];
+    // если искала в интернете - озвучиваем только то, что сказано после поиска,
+    // без "сейчас гляну" перед ним
+    let from = 0;
+    blocks.forEach((b, i) => { if (b.type === 'web_search_tool_result') from = i + 1; });
+    reply = blocks.slice(from)
       .filter((b) => b.type === 'text')
       .map((b) => b.text)
-      .join(' ')
-      .replace(/[*_#`>]+/g, '')
+      .join('')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/[*_#`>\[\]]+/g, '')
       .replace(/\s+/g, ' ')
       .trim() || 'что-то я задумалась. повтори, пожалуйста.';
   }
+  // в историю - только текст: блоки поиска и размышлений обратно не шлём
   history = trim([...messages, { role: 'assistant', content: reply }]);
   return reply;
 }

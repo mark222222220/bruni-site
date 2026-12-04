@@ -217,11 +217,15 @@ export class Orb {
   }
 
   /** где шар на экране, в css-пикселях: центр и радиус */
+  /** когда внизу открыта карточка с текстом, шар плавно уезжает вверх и чуть сжимается */
+  setCompact(v) { this.compactTarget = v ? 1 : 0; }
+
   geometry() {
     const w = this.canvas.clientWidth;
     const h = this.canvas.clientHeight;
-    const radius = Math.min(w * 0.34, h * 0.2, 190);
-    return { x: w / 2, y: h * 0.42, radius };
+    const c = this.compact ?? 0;
+    const radius = Math.min(w * (0.34 - 0.06 * c), h * (0.2 - 0.045 * c), 190);
+    return { x: w / 2, y: h * (0.42 - 0.1 * c), radius };
   }
 
   hit(clientX, clientY) {
@@ -255,6 +259,8 @@ export class Orb {
       this.state[k] += (this.target[k] - this.state[k]) * 0.08;
     }
     this.press += (this.pressTarget - this.press) * 0.25;
+    this.compact = (this.compact ?? 0) + ((this.compactTarget ?? 0) - (this.compact ?? 0)) * 0.08;
+    this.onFrame?.();
     const time = (performance.now() - this.t0) / 1000;
     const g = this.geometry();
     // физическая "вибрация" шара, пока слушает

@@ -12,7 +12,7 @@
   <title>голос</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=1796404600" />
+  <link rel="stylesheet" href="style.css?v=1796404888" />
 </head>
 <body>
   <main class="app" id="app" data-phase="idle">
@@ -53,6 +53,7 @@
       <label>anthropic api key<input name="anthropic" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." required /></label>
       <label>elevenlabs api key<input name="eleven" autocomplete="off" spellcheck="false" placeholder="sk_..." required /></label>
       <label>elevenlabs voice id<input name="voice" autocomplete="off" spellcheck="false" placeholder="id голоса" required /></label>
+      <label>твой город <span class="opt">- для погоды и новостей, можно пусто</span><input name="city" autocomplete="address-level2" placeholder="например, москва" /></label>
       <div class="row">
         <button type="button" class="ghost" id="forget">забыть ключи</button>
         <button type="submit" class="glass pill primary">сохранить</button>
@@ -60,6 +61,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="app.js?v=1796404600"></script>
+  <script type="module" src="app.js?v=1796404888"></script>
 </body>
 </html>
