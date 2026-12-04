@@ -1,4 +1,4 @@
-import { Orb } from './orb.js?v=1796403916';
+import { Orb } from './orb.js?v=1796404341';
 
 // ---------- настройки ----------
 const CLAUDE_MODEL = 'claude-sonnet-5-5';
@@ -65,7 +65,10 @@ keysForm.addEventListener('submit', () => {
     voice: keysForm.voice.value.trim(),
   };
   localStorage.setItem(KEY, JSON.stringify(keys));
-  showError('');
+  const warn = [];
+  if (!keys.anthropic.startsWith('sk-ant-')) warn.push('ключ anthropic должен начинаться с sk-ant-');
+  if (!keys.eleven.startsWith('sk_')) warn.push('ключ elevenlabs должен начинаться с sk_');
+  showError(warn.join(' · '));
 });
 $('forget').addEventListener('click', () => {
   localStorage.removeItem(KEY);
@@ -270,7 +273,7 @@ async function stopListening() {
 async function failText(res) {
   let t = '';
   try { t = (await res.text()).slice(0, 200); } catch {}
-  if (res.status === 401) return 'ключ не подошёл (401) - проверь ключи в шестерёнке';
+  if (res.status === 401) return 'ключ не подошёл (401) - проверь ключи: кнопка справа вверху';
   return `${res.status} ${t}`;
 }
 
