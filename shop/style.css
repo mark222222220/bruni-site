@@ -38,8 +38,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 
 .announce{background:var(--ink);color:var(--white);font-size:13px;padding:9px 0;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
 .announce-track{display:flex;width:max-content;animation:annc 40s linear infinite}
-.announce-track span{padding:0 36px;position:relative}
-.announce-track span::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5)}
+.announce-track span{padding:0 48px}
 @keyframes annc{to{transform:translateX(-50%)}}
 
 /* header */
@@ -318,9 +317,7 @@ select{border:0;border-bottom:1px solid var(--line);background:transparent;paddi
 .look small{font-size:13px;color:#55534F}
 .look svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .4s var(--ease)}
 .look:hover svg{transform:translateX(3px)}
-.look-dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none}
-.look-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ink);animation:ping 2s var(--ease) infinite}
-@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.look-dot{display:none}
 .hero-main::after{z-index:2;top:10px;bottom:auto}
 .cats button{position:relative}
 .sizes button{transition:border-color .2s,background .25s,color .25s,transform .3s var(--ease)}

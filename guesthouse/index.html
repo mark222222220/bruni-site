@@ -15,7 +15,6 @@
 
 <header class="top glass" id="top">
   <a href="#hero" class="logo" aria-label="Белый камень, на главную">
-    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 26c3-2 6-2 9 0s6 2 9 0 6-2 9 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 20l6-10 4 6 3-3 5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <span>Белый камень<small>гостевой дом, Судак</small></span>
   </a>
   <nav class="nav" id="nav">
@@ -26,7 +25,7 @@
     <a href="#faq">Вопросы</a>
     <a href="#contacts">Контакты</a>
   </nav>
-  <a href="#booking" class="btn btn-sea btn-sm top-cta" data-magnetic="0.2">Забронировать</a>
+  <a href="#booking" class="btn btn-sea btn-sm top-cta">Забронировать</a>
   <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
 
@@ -54,7 +53,7 @@
         <button type="button" data-step="1" aria-label="Больше гостей">+</button>
       </div>
     </div>
-    <a href="#booking" class="btn btn-sea quick-go" data-magnetic="0.15">Забронировать</a>
+    <a href="#booking" class="btn btn-sea quick-go">Забронировать</a>
   </form>
 </section>
 
@@ -103,7 +102,7 @@
   <form class="book" id="bookForm" novalidate>
     <div class="book-main" data-stagger="up" data-step="120">
       <fieldset class="step">
-        <legend><span class="step-n">1</span>Даты</legend>
+        <legend><span class="step-n">1.</span>Даты</legend>
         <div class="cal" id="cal">
           <div class="cal-nav">
             <button type="button" class="cal-arrow" id="calPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -116,12 +115,12 @@
       </fieldset>
 
       <fieldset class="step">
-        <legend><span class="step-n">2</span>Номер</legend>
+        <legend><span class="step-n">2.</span>Номер</legend>
         <div class="room-pick" id="roomPick"></div>
       </fieldset>
 
       <fieldset class="step">
-        <legend><span class="step-n">3</span>Гости и контакты</legend>
+        <legend><span class="step-n">3.</span>Гости и контакты</legend>
         <div class="guests-row">
           <div class="g-item"><span>Взрослые</span>
             <div class="stepper" data-stepper="adults"><button type="button" data-step="-1" aria-label="Меньше взрослых">-</button><output id="adults">2</output><button type="button" data-step="1" aria-label="Больше взрослых">+</button></div>
@@ -152,7 +151,7 @@
         </dl>
         <div class="sum-total"><span>Итого</span><b id="sumTotal">0 ₽</b></div>
         <p class="sum-pre" id="sumPre">Выберите даты и номер</p>
-        <button type="submit" class="btn btn-sea btn-wide" id="bookBtn" data-magnetic="0.1">Забронировать</button>
+        <button type="submit" class="btn btn-sea btn-wide" id="bookBtn">Забронировать</button>
         <p class="form-err" id="formErr" role="alert"></p>
       </div>
     </aside>
@@ -163,7 +162,7 @@
     <h3>Бронь принята</h3>
     <p class="confirm-lead" id="confLead"></p>
     <dl class="confirm-list" id="confList"></dl>
-    <p class="confirm-note">В течение часа пришлём реквизиты для предоплаты в Telegram или СМС. Если удобнее голосом, звоните: <a href="tel:[ТЕЛЕФОН]">[ТЕЛЕФОН]</a>.</p>
+    <p class="confirm-note">В течение часа пришлём реквизиты для предоплаты в Telegram или СМС. Если удобнее голосом, звоните: <a href="tel:+79788992942">+7 978 899-29-42</a>.</p>
     <button type="button" class="btn btn-line" id="newBooking">Новое бронирование</button>
   </div>
 </section>
@@ -186,15 +185,15 @@
 <section class="reviews" id="reviews">
   <h2 class="h2" data-split>Отзывы гостей</h2>
   <div class="rev-grid" data-stagger="up" data-step="120">
-    <figure class="rev" data-tilt="5">
+    <figure class="rev">
       <blockquote>Приезжали с двумя детьми в июле. Бассейн спас, когда на море был шторм. Хозяйка Ольга пекла по утрам сырники, дети до сих пор вспоминают.</blockquote>
       <figcaption><b>Марина, Краснодар</b><span>Семейный номер, 10 ночей</span></figcaption>
     </figure>
-    <figure class="rev" data-tilt="5">
+    <figure class="rev">
       <blockquote>Тишина, чистота, до пляжа действительно четыре минуты. С балкона видно крепость, вечером её подсвечивают - очень красиво.</blockquote>
       <figcaption><b>Сергей и Лена, Москва</b><span>Комфорт с балконом, 7 ночей</span></figcaption>
     </figure>
-    <figure class="rev" data-tilt="5">
+    <figure class="rev">
       <blockquote>Удобно, что можно приехать на машине и не думать про парковку. Wi-Fi отличный, я пару дней работал из беседки.</blockquote>
       <figcaption><b>Артём, Ростов-на-Дону</b><span>Стандарт, 5 ночей</span></figcaption>
     </figure>
@@ -219,8 +218,8 @@
     <h2 class="h2" data-split>Остались вопросы?</h2>
     <p>Отвечаем с 8:00 до 22:00. Быстрее всего - в мессенджерах.</p>
     <div class="contact-btns">
-      <a class="cbtn glass glass-press" href="tel:[ТЕЛЕФОН]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Позвонить<small>[ТЕЛЕФОН]</small></span></a>
-      <a class="cbtn glass glass-press" href="https://t.me/[TELEGRAM]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l9-7"/></svg><span>Telegram<small>[TELEGRAM]</small></span></a>
+      <a class="cbtn glass glass-press" href="tel:+79788992942"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Позвонить<small>+7 978 899-29-42</small></span></a>
+      <a class="cbtn glass glass-press" href="https://t.me/antimony15" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l9-7"/></svg><span>Telegram<small>@antimony15</small></span></a>
       <a class="cbtn glass glass-press" href="https://max.ru/[MAX]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12"/></svg><span>MAX<small>напишите нам</small></span></a>
     </div>
     <p class="addr">Республика Крым, г. Судак, ул. Ленина, 42</p>

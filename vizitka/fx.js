@@ -33,10 +33,10 @@
   function splitNode(node) {
     Array.prototype.slice.call(node.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
-        var parts = n.textContent.split(/(\s+)/), frag = doc.createDocumentFragment();
+        var parts = n.textContent.split(/([ \t\n\r]+)/), frag = doc.createDocumentFragment();
         parts.forEach(function (p) {
           if (!p) return;
-          if (/^\s+$/.test(p)) { frag.appendChild(doc.createTextNode(p)); return; }
+          if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(doc.createTextNode(p)); return; }
           var w = doc.createElement('span'); w.className = 'fx-w';
           var inner = doc.createElement('span'); inner.textContent = p;
           inner.style.setProperty('--i', wordIndex++);

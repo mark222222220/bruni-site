@@ -122,7 +122,7 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
 .amen-list svg{width:38px;height:38px;fill:none;stroke:var(--sea);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
 .amen-list b{font-weight:700;font-size:17px}
 .amen-list span{color:var(--ink-soft);font-size:15px;line-height:1.5}
-.amen-photo{position:sticky;top:100px;height:min(78vh,680px);border-radius:300px 300px 28px 28px}
+.amen-photo{position:sticky;top:100px;height:min(78vh,680px);border-radius:28px}
 
 /* booking */
 .booking{background:var(--sea-deep);color:var(--shell);position:relative}
@@ -132,7 +132,7 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
 .step{border:0;background:var(--shell);color:var(--ink);border-radius:28px;padding:28px;min-width:0}
 .step legend{float:left;width:100%;display:flex;align-items:center;gap:12px;font:400 24px var(--serif);margin-bottom:22px}
 .step legend+*{clear:both}
-.step-n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sea);color:var(--white);font:700 14px var(--sans)}
+.step-n{color:var(--sea);font:400 24px var(--serif)}
 
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .cal-hint{font-size:15px;color:var(--ink-soft);text-align:center}
@@ -222,7 +222,7 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
 .route{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:stretch}
 .route-steps{list-style:none;counter-reset:s;margin-top:40px}
 .route-steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:20px 0;border-top:1px solid var(--line)}
-.route-steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;border:1px solid var(--sea);color:var(--sea);display:grid;place-items:center;font:400 16px var(--serif)}
+.route-steps li::before{content:counter(s) ".";grid-row:span 2;color:var(--sea);font:400 24px/1.1 var(--serif)}
 .route-steps b{font-weight:700}
 .route-steps span{color:var(--ink-soft);font-size:16px}
 .route-map{position:relative;border-radius:28px;overflow:hidden;min-height:460px;background:var(--sand)}
@@ -306,7 +306,7 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
   .amen-list{grid-template-columns:1fr;gap:26px}
   .amen-list li{grid-template-columns:44px 1fr;column-gap:14px}
   .amen-list svg{grid-row:span 2;margin:0;width:34px;height:34px}
-  .amen-photo{height:110vw;border-radius:200px 200px 24px 24px}
+  .amen-photo{height:110vw;border-radius:22px}
   .step{padding:20px 16px;border-radius:22px}
   .step legend{font-size:21px}
   .cal-months{grid-template-columns:1fr}
@@ -330,14 +330,10 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
 
 /* ---------- motion + glass additions ---------- */
 .btn{position:relative;overflow:hidden;isolation:isolate}
-.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.45) 50%,transparent 75%);transform:translateX(-130%);transition:transform .9s var(--ease);pointer-events:none}
-.btn:hover::after{transform:translateX(130%)}
 .btn-sea{box-shadow:0 12px 28px -12px rgba(29,92,107,.7)}
 .hero-title{opacity:1;transform:none;animation:none}
 .hero-title .fx-w>span{transition-duration:1.3s}
 .hero-title.in .fx-w>span{transition-delay:calc(.25s + var(--i,0) * 70ms)}
-.logo svg path:first-child{animation:wave 4s ease-in-out infinite}
-@keyframes wave{50%{transform:translateX(-3px)}}
 .room{transition:box-shadow .5s var(--ease)}
 .room:hover{box-shadow:0 30px 60px -30px rgba(18,63,74,.45)}
 .room-photo{position:relative}
@@ -360,8 +356,6 @@ section{padding:clamp(80px,10vw,150px) var(--pad)}
 @keyframes rangeIn{from{opacity:0}}
 .rp{transition:border-color .2s,background .2s,transform .35s var(--ease)}
 .rp:hover{transform:translateY(-2px)}
-.route-steps li::before{transition:background .3s,color .3s}
-.route-steps li:hover::before{background:var(--sea);color:#fff}
 .rev{transition:box-shadow .5s var(--ease)}
 .rev:hover{box-shadow:0 30px 60px -30px rgba(18,63,74,.35)}
 .faq-list details{overflow:hidden}

@@ -11,11 +11,10 @@
 <link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-blobs data-progress data-glow>
+<body data-progress>
 
 <header class="top" id="top">
   <a href="#hero" class="logo" aria-label="Пирс 7, на главную">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 14h16M14 14v14M26 14v14M12 28h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
     <span>Пирс 7</span>
   </a>
   <nav class="nav" id="nav">
@@ -40,8 +39,8 @@
     </h1>
     <p class="hero-lead">Варим зерно собственной обжарки, печём круассаны с утра и держим восемь столиков у самого парапета. Приходите на завтрак или на закат.</p>
     <div class="hero-actions">
-      <a href="#book" class="btn btn-accent" data-magnetic>Забронировать столик</a>
-      <a href="#menu" class="btn btn-ghost glass" data-magnetic>Посмотреть меню</a>
+      <a href="#book" class="btn btn-accent">Забронировать столик</a>
+      <a href="#menu" class="btn btn-ghost glass">Посмотреть меню</a>
     </div>
   </div>
   <figure class="hero-photo ph" data-ph="Фото: капучино на парапете набережной, на фоне море">
@@ -130,15 +129,15 @@
 <section class="reviews" id="reviews">
   <h2 class="h2" data-split>Что говорят гости</h2>
   <div class="reviews-track" data-stagger="up" data-step="120">
-    <blockquote class="review glass" data-tilt="7">
+    <blockquote class="review glass">
       <p>Ходим сюда каждое утро весь отпуск. Флэт уайт лучший в Ялте, а сырники с инжирным вареньем - отдельная любовь.</p>
       <footer><b>Ирина</b><span>Москва, отдыхала в августе</span></footer>
     </blockquote>
-    <blockquote class="review glass" data-tilt="7">
+    <blockquote class="review glass">
       <p>Живу на Пушкинской, это моя кофейня по умолчанию. Зерно для дома тоже беру тут: Эфиопия у них прямо цветочная.</p>
       <footer><b>Андрей</b><span>Ялта</span></footer>
     </blockquote>
-    <blockquote class="review glass" data-tilt="7">
+    <blockquote class="review glass">
       <p>Попросили столик на закат за день, посадили у самого парапета и даже держали его 15 минут, пока мы шли с канатки.</p>
       <footer><b>Катя и Денис</b><span>Санкт-Петербург</span></footer>
     </blockquote>
@@ -152,12 +151,12 @@
     <dl class="info-list" data-stagger="left" data-step="100">
       <div><dt>Адрес</dt><dd>Ялта, набережная имени Ленина, 7<br>напротив морского вокзала</dd></div>
       <div><dt>Часы</dt><dd>Каждый день 7:30 - 23:00<br>завтраки до 15:00</dd></div>
-      <div><dt>Телефон</dt><dd><a href="tel:[ТЕЛЕФОН]">[ТЕЛЕФОН]</a></dd></div>
+      <div><dt>Телефон</dt><dd><a href="tel:+79788992942">+7 978 899-29-42</a></dd></div>
     </dl>
     <div class="messengers">
-      <a class="msg glass glass-press" href="tel:[ТЕЛЕФОН]" aria-label="Позвонить">
+      <a class="msg glass glass-press" href="tel:+79788992942" aria-label="Позвонить">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Позвонить</a>
-      <a class="msg glass glass-press" href="https://t.me/[TELEGRAM]" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+      <a class="msg glass glass-press" href="https://t.me/antimony15" target="_blank" rel="noopener" aria-label="Написать в Telegram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z M9 13l9-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Telegram</a>
       <a class="msg glass glass-press" href="https://max.ru/[MAX]" target="_blank" rel="noopener" aria-label="Написать в MAX">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>MAX</a>
@@ -190,7 +189,7 @@
       <label><input type="radio" name="place" value="Неважно"><span>Неважно</span></label>
     </fieldset>
     <label class="field"><span>Комментарий</span><textarea name="comment" rows="3" placeholder="День рождения, нужен детский стул, придём с собакой..."></textarea></label>
-    <button type="submit" class="btn btn-accent btn-wide" data-magnetic="0.12">Отправить заявку</button>
+    <button type="submit" class="btn btn-accent btn-wide">Отправить заявку</button>
     <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку контактных данных.</p>
 
     <div class="form-success glass" id="formSuccess" role="status" aria-live="polite" hidden>
