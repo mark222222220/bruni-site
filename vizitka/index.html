@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пирс 7 - кофейня на набережной Ялты</title>
+<meta name="description" content="Кофейня Пирс 7 на набережной Ялты: спешелти-кофе, завтраки до 15:00, десерты и столик с видом на мол.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a href="#hero" class="logo" aria-label="Пирс 7, на главную">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 14h16M14 14v14M26 14v14M12 28h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    <span>Пирс 7</span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#about">О нас</a>
+    <a href="#menu">Меню</a>
+    <a href="#gallery">Атмосфера</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
+    <a href="#book" class="nav-cta">Забронировать столик</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <p class="hero-meta">Ялта, набережная имени Ленина, 7. Открыто каждый день с 7:30</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Кофе</span></span>
+      <span class="line"><span>с видом</span></span>
+      <span class="line"><span>на мол</span></span>
+    </h1>
+    <p class="hero-lead">Варим зерно собственной обжарки, печём круассаны с утра и держим восемь столиков у самого парапета. Приходите на завтрак или на закат.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-accent">Забронировать столик</a>
+      <a href="#menu" class="btn btn-ghost">Посмотреть меню</a>
+    </div>
+  </div>
+  <figure class="hero-photo ph" data-ph="Фото: капучино на парапете набережной, на фоне море">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=75" alt="Чашка кофе на фоне моря" onerror="this.remove()">
+    <figcaption class="hero-badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      Закат сегодня в <b id="sunset">17:05</b>
+    </figcaption>
+  </figure>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Эспрессо от 160 ₽</span><span>Завтраки до 15:00</span><span>Зерно на вынос</span><span>Можно с собакой</span><span>Wi-Fi без пароля</span>
+    <span>Эспрессо от 160 ₽</span><span>Завтраки до 15:00</span><span>Зерно на вынос</span><span>Можно с собакой</span><span>Wi-Fi без пароля</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <h2 class="h2 reveal">Маленькая кофейня, которая работает как большая обжарочная</h2>
+  <div class="about-grid">
+    <p class="about-text reveal">Мы открылись в 2019 году в бывшей будке лодочного проката. Сейчас у нас свой ростер на 5 кг в Массандре: обжариваем Эфиопию, Колумбию и Бразилию каждые четыре дня, поэтому в чашке всегда свежий кофе, а не тот, что полгода ехал на склад.</p>
+    <p class="about-text reveal">Бариста Лёша и Настя знают по имени половину постоянных гостей. Если не знаете, что выбрать, просто скажите, что любите, и вам сварят именно это.</p>
+    <dl class="facts reveal">
+      <div><dt>4 дня</dt><dd>максимальный возраст зерна после обжарки</dd></div>
+      <div><dt>8</dt><dd>столиков у парапета, ещё 12 внутри</dd></div>
+      <div><dt>7:30</dt><dd>открываемся, пока набережная ещё пустая</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <h2 class="h2 reveal">Меню</h2>
+    <div class="tabs" role="tablist" aria-label="Разделы меню">
+      <button role="tab" aria-selected="true" data-tab="coffee">Кофе</button>
+      <button role="tab" aria-selected="false" data-tab="other">Не кофе</button>
+      <button role="tab" aria-selected="false" data-tab="food">Еда и десерты</button>
+    </div>
+  </div>
+
+  <div class="menu-panel" data-panel="coffee" role="tabpanel">
+    <ul class="price-list">
+      <li><span class="name">Эспрессо<small>Бразилия Серрадо, шоколад и орех</small></span><span class="dots"></span><span class="price">160 ₽</span></li>
+      <li><span class="name">Американо<small>200 / 300 мл</small></span><span class="dots"></span><span class="price">190 / 230 ₽</span></li>
+      <li><span class="name">Капучино<small>на коровьем или овсяном молоке</small></span><span class="dots"></span><span class="price">240 / 290 ₽</span></li>
+      <li><span class="name">Флэт уайт<small>двойной эспрессо, 180 мл</small></span><span class="dots"></span><span class="price">270 ₽</span></li>
+      <li><span class="name">Раф «Ай-Петри»<small>сливки, мёд с лаванды, морская соль</small></span><span class="dots"></span><span class="price">330 ₽</span></li>
+      <li><span class="name">Фильтр V60<small>Эфиопия Иргачеффе, ягоды и жасмин</small></span><span class="dots"></span><span class="price">280 ₽</span></li>
+      <li><span class="name">Эспрессо-тоник<small>с крымским можжевельником</small></span><span class="dots"></span><span class="price">310 ₽</span></li>
+    </ul>
+  </div>
+  <div class="menu-panel" data-panel="other" role="tabpanel" hidden>
+    <ul class="price-list">
+      <li><span class="name">Какао на молоке<small>бельгийский шоколад 54%</small></span><span class="dots"></span><span class="price">260 ₽</span></li>
+      <li><span class="name">Чай травяной<small>чабрец, шиповник, крымская мята, 500 мл</small></span><span class="dots"></span><span class="price">290 ₽</span></li>
+      <li><span class="name">Матча латте<small>японская матча, овсяное молоко</small></span><span class="dots"></span><span class="price">340 ₽</span></li>
+      <li><span class="name">Лимонад «Набережная»<small>розмарин, лимон, газированная вода</small></span><span class="dots"></span><span class="price">290 ₽</span></li>
+      <li><span class="name">Свежевыжатый апельсин<small>300 мл</small></span><span class="dots"></span><span class="price">350 ₽</span></li>
+    </ul>
+  </div>
+  <div class="menu-panel" data-panel="food" role="tabpanel" hidden>
+    <ul class="price-list">
+      <li><span class="name">Круассан сливочный<small>печём сами с 6 утра</small></span><span class="dots"></span><span class="price">190 ₽</span></li>
+      <li><span class="name">Сырники со сметаной<small>и вареньем из инжира</small></span><span class="dots"></span><span class="price">390 ₽</span></li>
+      <li><span class="name">Скрэмбл на бриоши<small>с лососем слабой соли</small></span><span class="dots"></span><span class="price">520 ₽</span></li>
+      <li><span class="name">Гранола с йогуртом<small>мёд, сезонные ягоды</small></span><span class="dots"></span><span class="price">360 ₽</span></li>
+      <li><span class="name">Баскский чизкейк<small>кусочек</small></span><span class="dots"></span><span class="price">340 ₽</span></li>
+      <li><span class="name">Пахлава по-ялтински<small>грецкий орех, мёд</small></span><span class="dots"></span><span class="price">220 ₽</span></li>
+    </ul>
+  </div>
+  <p class="menu-note">Зерно собственной обжарки на вынос - 250 г от 690 ₽. Смелем под вашу турку или кофемашину.</p>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2 class="h2 reveal">Как у нас</h2>
+  <div class="gallery-grid">
+    <figure class="ph g1" data-ph="Фото: бариста наливает латте-арт"><img loading="lazy" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=70" alt="Бариста готовит капучино" onerror="this.remove()"></figure>
+    <figure class="ph g2" data-ph="Фото: зал кофейни, деревянные столы"><img loading="lazy" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=70" alt="Зал кофейни" onerror="this.remove()"></figure>
+    <figure class="ph g3" data-ph="Фото: свежеобжаренное зерно"><img loading="lazy" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=70" alt="Кофейное зерно" onerror="this.remove()"></figure>
+    <figure class="ph g4" data-ph="Фото: круассан и кофе на столике"><img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70" alt="Кофе и выпечка" onerror="this.remove()"></figure>
+    <figure class="ph g5" data-ph="Фото: заливка фильтр-кофе в воронку"><img loading="lazy" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=900&q=70" alt="Приготовление фильтр-кофе" onerror="this.remove()"></figure>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <h2 class="h2 reveal">Что говорят гости</h2>
+  <div class="reviews-track">
+    <blockquote class="review reveal">
+      <p>Ходим сюда каждое утро весь отпуск. Флэт уайт лучший в Ялте, а сырники с инжирным вареньем - отдельная любовь.</p>
+      <footer><b>Ирина</b><span>Москва, отдыхала в августе</span></footer>
+    </blockquote>
+    <blockquote class="review reveal">
+      <p>Живу на Пушкинской, это моя кофейня по умолчанию. Зерно для дома тоже беру тут: Эфиопия у них прямо цветочная.</p>
+      <footer><b>Андрей</b><span>Ялта</span></footer>
+    </blockquote>
+    <blockquote class="review reveal">
+      <p>Попросили столик на закат за день, посадили у самого парапета и даже держали его 15 минут, пока мы шли с канатки.</p>
+      <footer><b>Катя и Денис</b><span>Санкт-Петербург</span></footer>
+    </blockquote>
+  </div>
+  <p class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg> 4,9 на Яндекс Картах, 612 оценок</p>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="contacts-info">
+    <h2 class="h2 reveal">Где нас найти</h2>
+    <dl class="info-list">
+      <div><dt>Адрес</dt><dd>Ялта, набережная имени Ленина, 7<br>напротив морского вокзала</dd></div>
+      <div><dt>Часы</dt><dd>Каждый день 7:30 - 23:00<br>завтраки до 15:00</dd></div>
+      <div><dt>Телефон</dt><dd><a href="tel:[ТЕЛЕФОН]">[ТЕЛЕФОН]</a></dd></div>
+    </dl>
+    <div class="messengers">
+      <a class="msg" href="tel:[ТЕЛЕФОН]" aria-label="Позвонить">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Позвонить</a>
+      <a class="msg" href="https://t.me/[TELEGRAM]" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z M9 13l9-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Telegram</a>
+      <a class="msg" href="https://max.ru/[MAX]" target="_blank" rel="noopener" aria-label="Написать в MAX">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>MAX</a>
+    </div>
+  </div>
+  <div class="map">
+    <iframe title="Карта: Пирс 7 на набережной Ялты" src="https://yandex.ru/map-widget/v1/?ll=34.1690%2C44.4960&z=16&pt=34.1690%2C44.4960%2Cpm2orm" loading="lazy" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="book-intro">
+    <h2 class="h2 reveal">Забронировать столик</h2>
+    <p>Оставьте заявку, и мы перезвоним в течение 15 минут, чтобы подтвердить бронь. Столики у парапета держим 15 минут после назначенного времени.</p>
+  </div>
+  <form class="form" id="bookForm" novalidate>
+    <label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+    <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (978) 000-00-00"></label>
+    <div class="field-row">
+      <label class="field"><span>Дата</span><input name="date" type="date" required></label>
+      <label class="field"><span>Время</span><input name="time" type="time" value="18:00" required></label>
+      <label class="field"><span>Гостей</span>
+        <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5-8</option></select>
+      </label>
+    </div>
+    <fieldset class="chips">
+      <legend>Где сесть</legend>
+      <label><input type="radio" name="place" value="У парапета" checked><span>У парапета</span></label>
+      <label><input type="radio" name="place" value="В зале"><span>В зале</span></label>
+      <label><input type="radio" name="place" value="Неважно"><span>Неважно</span></label>
+    </fieldset>
+    <label class="field"><span>Комментарий</span><textarea name="comment" rows="3" placeholder="День рождения, нужен детский стул, придём с собакой..."></textarea></label>
+    <button type="submit" class="btn btn-accent btn-wide">Отправить заявку</button>
+    <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку контактных данных.</p>
+
+    <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+      <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Заявка отправлена</h3>
+      <p id="successText">Перезвоним в течение 15 минут, чтобы подтвердить столик.</p>
+      <button type="button" class="btn btn-ghost" id="formReset">Отправить ещё одну</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Пирс 7, Ялта</p>
+  <p class="credit"><a href="../index.html">Демо-сайт. Разработка: Марк</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
