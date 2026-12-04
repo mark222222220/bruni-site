@@ -5,424 +5,206 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Разработка сайтов - Марк</title>
 <meta name="description" content="Сайты для малого бизнеса в Крыму: визитка от 7 000 ₽, сайт гостевого дома от 15 000 ₽, интернет-магазин от 25 000 ₽. Живые демо каждого пакета.">
-<meta name="theme-color" content="#F5F6FB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fx.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#F5F6FB;--ink:#0B1638;--soft:#56607E;--cobalt:#1E3FD9;--cobalt-2:#1531B5;--violet:#7A5CFF;--sky:#4FC3FF;--line:rgba(11,22,56,.1);
-  --pad:clamp(18px,5vw,72px);--ease:cubic-bezier(.16,1,.3,1);
-  --fx-accent:#1E3FD9;
-  --b1:#9DB4FF;--b2:#CFE3FF;--b3:#BFD0FF;--b-op:.45;--fx-glow:rgba(30,63,217,.12);--fx-glow-blend:multiply;
-  --g-bg:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3));--g-hi:rgba(255,255,255,.95);--g-shadow:rgba(30,40,90,.22);--g-spec:.5;--g-rim-op:1;
-}
+:root{--paper:#FFFFFF;--ink:#0D1B3D;--soft:#5B6683;--cobalt:#1E3FD9;--cobalt-2:#1532B8;--sky:#EEF2FF;--line:#E3E7F2;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Onest",system-ui,sans-serif;overflow-x:hidden}
-main,.footer{position:relative;z-index:1}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "Onest",system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
-.fx-progress{height:2px}
-/* subtle grain so the page doesn't feel flat */
-body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* header */
-.top{position:fixed;z-index:50;top:14px;left:50%;translate:-50% 0;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:24px;padding:8px 8px 8px 16px;border-radius:999px;animation:dropIn 1s var(--ease) both}
-@keyframes dropIn{from{opacity:0;transform:translateY(-30px)}}
-.me{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em;margin-right:auto;padding-left:6px}
-.me small{font-weight:400;font-size:13px;letter-spacing:0;color:var(--soft)}
-.top nav{display:flex;gap:4px;font-size:15px;font-weight:500}
-.top nav a{padding:8px 14px;border-radius:999px;transition:background .25s}
-.top nav a:hover{background:rgba(255,255,255,.6)}
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--cobalt);color:#fff;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(30,63,217,.65),inset 0 1px 0 rgba(255,255,255,.35);transition:background .3s,box-shadow .3s}
-.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.45) 50%,transparent 75%);transform:translateX(-130%);transition:transform .9s var(--ease)}
-.btn:hover::after{transform:translateX(130%)}
-.btn:hover{background:var(--cobalt-2);box-shadow:0 18px 40px -12px rgba(30,63,217,.8),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--pad)}
+.me{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+.me i{width:38px;height:38px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.me small{display:block;font-weight:400;font-size:13px;color:var(--soft);line-height:1.2}
+.top-cta{font-weight:500;font-size:15px;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;transition:border-color .2s,color .2s}
+.top-cta:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+.hero{padding:clamp(48px,8vw,110px) var(--pad) clamp(40px,6vw,80px);max-width:1400px}
+.hero h1{font-weight:800;font-size:clamp(40px,7.2vw,112px);line-height:.98;letter-spacing:-.045em;max-width:13ch}
+.hero h1 .cob{color:var(--cobalt)}
+.hero-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px;margin-top:40px}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--cobalt);color:#fff;font-weight:500;font-size:16px;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--cobalt-2)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
-.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
-.btn-glass{background:transparent;color:var(--ink);box-shadow:none}
-.btn-glass:hover{background:transparent;box-shadow:none}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-line:hover{background:transparent;border-color:var(--cobalt);color:var(--cobalt)}
 
-/* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:120px var(--pad) 60px;max-width:1400px;margin:0 auto}
-.hero h1{font-weight:800;font-size:clamp(42px,6.2vw,96px);line-height:.98;letter-spacing:-.05em}
-.roll{display:flex;align-items:baseline;gap:.28em;flex-wrap:nowrap;white-space:nowrap;margin-top:.12em;font-weight:800;font-size:clamp(28px,4.6vw,68px);line-height:1.02;letter-spacing:-.05em}
-.roll-box{position:relative;display:inline-block;height:1.08em;overflow:hidden;vertical-align:bottom}
-.roll-box span{display:block;color:var(--cobalt);transition:transform .9s var(--ease),opacity .6s;white-space:nowrap;padding-right:.05em}
-.roll-box span:not(:first-child){position:absolute;left:0;top:0}
-.roll-box span{transform:translateY(110%);opacity:0}
-.roll-box span.on{transform:none;opacity:1}
-.roll-box span.out{transform:translateY(-110%);opacity:0}
-.lead{margin:28px 0 34px;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:44ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.fact{padding:12px 18px;border-radius:20px;display:grid;line-height:1.25}
-.fact b{font-weight:800;font-size:22px;letter-spacing:-.02em}
-.fact span{font-size:13px;color:var(--soft)}
-
-/* phone showcase */
-.showcase{display:grid;justify-items:center;gap:18px}
-.phone{position:relative;width:300px;height:620px;border-radius:52px;padding:12px;--g-bg:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.25));--g-shadow:rgba(30,40,90,.45)}
-@keyframes floaty{50%{translate:0 -12px}}
-.phone-screen{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#0E2320;box-shadow:0 0 0 1px rgba(11,22,56,.12)}
-.phone-screen iframe{position:absolute;top:0;left:0;width:375px;height:780px;border:0;transform-origin:0 0;transition:opacity .6s,transform .8s var(--ease);pointer-events:none}
-.phone-screen iframe:not(.on){opacity:0;visibility:hidden;transform:scale(var(--s)) translateY(30px);transition:opacity .6s,transform .8s var(--ease),visibility 0s .6s}
-.phone-screen iframe.on{opacity:1;transform:scale(var(--s))}
-.notch{position:absolute;z-index:3;top:20px;left:50%;translate:-50% 0;width:96px;height:28px;border-radius:20px;background:#000}
-.phone-link{position:absolute;inset:0;z-index:4;border-radius:41px}
-.seg{display:flex;gap:4px;padding:5px;border-radius:999px}
-.seg button{position:relative;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);transition:color .3s;overflow:hidden}
-.seg button.on{color:var(--ink)}
-.seg button.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:#fff;box-shadow:0 4px 14px -6px rgba(30,40,90,.35)}
-.seg button i{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--cobalt);transform-origin:left;transform:scaleX(0)}
-.seg button.on i{animation:segbar 6s linear forwards}
-.seg.paused button.on i{animation-play-state:paused}
-@keyframes segbar{to{transform:scaleX(1)}}
-
-/* marquee */
-.marquee{position:relative;margin:10px 0 0;padding:18px 0;overflow:hidden;border-radius:0;--g-bg:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.25))}
-.marquee-track{display:flex;width:max-content;animation:mq 34s linear infinite}
-.marquee span{padding-right:56px;font-weight:700;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.03em;white-space:nowrap}
-.marquee span:nth-child(even){color:var(--soft);font-weight:400}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* section heads */
-.sec{padding:clamp(90px,11vw,160px) var(--pad);max-width:1400px;margin:0 auto}
-.h2{font-weight:800;font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-.045em;max-width:15ch}
-.sec-lead{margin-top:20px;color:var(--soft);max-width:48ch;font-size:18px}
-
-/* packs */
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
-.pack{display:flex;flex-direction:column;border-radius:32px;padding:10px;--g-spec:.6}
-.pack.hot{--g-bg:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.4))}
-.screen{position:relative;display:block;aspect-ratio:16/11;border-radius:24px;overflow:hidden;background:#E9ECF7;box-shadow:0 0 0 1px rgba(11,22,56,.08)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 var(--pad) clamp(80px,10vw,140px)}
+.pack{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:28px;overflow:hidden;background:#fff;transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.pack:hover{border-color:var(--cobalt);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(30,63,217,.35)}
+.screen{position:relative;aspect-ratio:16/11;background:var(--sky);overflow:hidden;border-bottom:1.5px solid var(--line)}
 .screen iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform-origin:0 0;pointer-events:none}
-.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,22,56,.25));opacity:0;transition:opacity .4s}
-.pack:hover .screen::after{opacity:1}
-.screen .open{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease);--g-bg:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.5))}
-.pack:hover .screen .open{opacity:1;transform:none}
-.pack-body{padding:22px 18px 18px;display:flex;flex-direction:column;flex:1}
-.pack-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pack h3{font-weight:700;font-size:25px;letter-spacing:-.025em}
-.tag{font-size:14px;color:var(--soft);white-space:nowrap}
-.price{font-weight:800;font-size:clamp(38px,3.4vw,50px);letter-spacing:-.045em;margin:10px 0 2px;line-height:1.1}
-.price small{font-weight:500;font-size:18px;color:var(--soft);letter-spacing:0;margin-right:6px}
+.screen::after{content:"";position:absolute;inset:0}
+.screen .bar{position:absolute;z-index:2;top:10px;left:10px;display:flex;gap:5px}
+.screen .bar i{width:8px;height:8px;border-radius:50%;background:rgba(13,27,61,.18)}
+.pack-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.pack-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pack h2{font-weight:700;font-size:26px;letter-spacing:-.02em}
+.term{font-size:14px;color:var(--soft);white-space:nowrap}
+.price{font-weight:800;font-size:clamp(34px,3vw,44px);letter-spacing:-.035em;color:var(--cobalt);margin:6px 0 4px}
+.price small{font-weight:400;font-size:18px;color:var(--soft);letter-spacing:0;margin-right:4px}
 .example{font-size:14px;color:var(--soft);margin-bottom:20px}
-.incl{list-style:none;display:grid;gap:10px;margin-bottom:26px;font-size:15px}
-.incl li{padding-top:10px;border-top:1px solid var(--line)}
+.incl{list-style:none;display:grid;gap:9px;margin-bottom:28px;font-size:15px}
+.incl li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.incl svg{width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--cobalt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pack .btn{margin-top:auto;width:100%}
 
-/* how */
-.how-wrap{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:44px;margin:0 12px}
-.how-wrap>.fx-blobs{position:absolute;--b1:#1E3FD9;--b2:#1B4FD9;--b3:#123A9E;--b-op:.5}
-.how-wrap .sec{position:relative;z-index:1}
-.how-wrap .sec-lead{color:rgba(255,255,255,.65)}
-.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.step{counter-increment:s;padding:26px;border-radius:28px;color:#fff;--g-bg:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));--g-hi:rgba(255,255,255,.5);--g-shadow:rgba(0,0,0,.4);--g-spec:.3}
-.step::marker{content:none}
-.step em{display:block;font-style:normal;font-size:14px;color:rgba(255,255,255,.55);margin-bottom:40px}
-.step b{display:block;font-size:20px;font-weight:600;margin-bottom:8px}
-.step span{color:rgba(255,255,255,.7);font-size:15px}
-.extras{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:40px;font-size:15px;color:rgba(255,255,255,.7)}
+.how{padding:clamp(80px,10vw,140px) var(--pad);background:var(--ink);color:#fff}
+.how h2,.contact h2{font-weight:800;font-size:clamp(32px,4.4vw,60px);letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.steps li{counter-increment:s;border-top:1.5px solid rgba(255,255,255,.18);padding-top:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cobalt);font-weight:700;font-size:15px;margin-bottom:18px}
+.steps b{display:block;font-size:19px;font-weight:500;margin-bottom:6px}
+.steps span{color:rgba(255,255,255,.66);font-size:15px}
+.extra{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px}
+.extra span{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.85)}
 
-/* faq */
-.faq{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
-.qa{display:grid;gap:12px}
-.qa details{border-radius:24px;--g-shadow:rgba(30,40,90,.12);overflow:hidden}
-.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-weight:600;font-size:18px}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary i{flex:none;position:relative;width:20px;height:20px;transition:transform .45s var(--ease)}
-.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--ink);translate:-50% -50%}
-.qa summary i::after{rotate:90deg}
-.qa details[open] summary i{transform:rotate(135deg)}
-.qa p{padding:0 24px 22px;color:var(--soft)}
-
-/* contact */
-.contact{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border-radius:44px;padding:clamp(32px,5vw,72px);--g-bg:linear-gradient(140deg,rgba(255,255,255,.7),rgba(255,255,255,.3));--g-spec:.6}
-.contact p{color:var(--soft);margin-top:18px;max-width:40ch;font-size:18px}
+.contact{padding:clamp(80px,10vw,140px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.contact p{color:var(--soft);margin-top:20px;max-width:40ch}
 .links{display:grid;gap:12px}
-.links a{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:24px;background:#fff;box-shadow:0 10px 30px -18px rgba(30,40,90,.5);transition:transform .45s var(--ease),box-shadow .45s,background .3s,color .3s}
-.links a:hover{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(30,40,90,.6)}
-.links a.main{background:var(--cobalt);color:#fff}
-.links .ico{display:grid;place-items:center;flex:none}
-.links svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.links b{display:block;font-size:19px;font-weight:600;line-height:1.25}
-.links small{font-size:14px;opacity:.7}
-.links .arr{margin-left:auto;width:20px;height:20px;transition:transform .35s var(--ease)}
-.links a:hover .arr{transform:translateX(4px)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;border:1.5px solid var(--line);border-radius:22px;font-size:clamp(18px,1.6vw,22px);font-weight:500;transition:border-color .25s,background .25s,color .25s}
+.links a:hover{border-color:var(--cobalt);background:var(--cobalt);color:#fff}
+.links a span{display:flex;align-items:center;gap:14px}
+.links svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.links small{font-size:14px;font-weight:400;opacity:.65}
 
-.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:28px var(--pad) 36px;font-size:13px;color:var(--soft);max-width:1400px;margin:0 auto}
+.footer{padding:24px var(--pad);border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft)}
+
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}
 
 @media (max-width:1080px){
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:110px;gap:56px}
-  .packs{grid-template-columns:1fr;max-width:620px;margin-left:auto;margin-right:auto}
+  .packs{grid-template-columns:1fr;max-width:640px;margin:0 auto}
   .steps{grid-template-columns:1fr 1fr}
-  .faq,.contact{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
 }
-@media (max-width:720px){
+@media (max-width:560px){
   body{font-size:16px}
-  .top{padding:6px 6px 6px 10px;gap:8px}
-  .top nav{display:none}
-  .me{font-size:16px}
-  .hero{padding-top:96px;gap:44px}
-  .cta-row .btn{flex:1 1 100%}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .fact{padding:10px 12px;border-radius:16px}
-  .fact b{font-size:18px}
-  .fact span{font-size:12px}
-  .phone{width:260px;height:540px;border-radius:46px;padding:10px}
-  .phone-screen{border-radius:37px}
-  .phone-link{border-radius:37px}
-  .seg button{padding:8px 12px;font-size:13px}
-  .steps{grid-template-columns:1fr}
-  .step em{margin-bottom:18px}
-  .how-wrap{border-radius:30px;margin:0 8px}
-  .qa summary{font-size:16px;padding:18px 20px}
-  .qa p{padding:0 20px 18px}
-  .contact{border-radius:30px}
-  .links a{padding:14px 16px}
-  .pack h3{font-size:22px}
+  .me small{display:none}
+  .top-cta{font-size:14px;padding:9px 14px}
+  .hero-row .btn{width:100%}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps li{display:grid;grid-template-columns:52px 1fr;padding:20px 0}
+  .steps li::before{grid-row:span 2;margin:0}
+  .pack-body{padding:22px 20px 24px}
+  .links a{padding:18px 20px}
 }
-@media (max-width:600px){.roll{font-size:8.2vw}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
-/* cheap ambient light: static soft gradients instead of animated blurred blobs */
-.fx-blobs i{animation:none!important;filter:none!important;will-change:auto!important}
-.fx-blobs i:nth-child(1){background:radial-gradient(circle,var(--b1) 0,transparent 68%)}
-.fx-blobs i:nth-child(2){background:radial-gradient(circle,var(--b2) 0,transparent 68%)}
-.fx-blobs i:nth-child(3){background:radial-gradient(circle,var(--b3) 0,transparent 68%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
-<body data-blobs data-progress data-glow>
+<body>
 
-<header class="top glass lg">
-  <a href="#" class="me">Марк<small>сайты в Крыму</small></a>
-  <nav aria-label="Разделы">
-    <a href="#packs">Пакеты</a>
-    <a href="#how">Как работаем</a>
-    <a href="#faq">Вопросы</a>
-  </nav>
-  <a href="https://t.me/antimony15" target="_blank" rel="noopener" class="btn btn-sm" data-magnetic="0.25">Написать</a>
+<header class="top">
+  <a href="#" class="me"><i>М</i><span>Марк<small>сайты для бизнеса в Крыму</small></span></a>
+  <a href="#contact" class="top-cta">Обсудить проект</a>
 </header>
 
 <main>
 <section class="hero">
+  <h1 class="rise">Сайты, которые приводят гостей и&nbsp;покупателей<span class="cob">.</span></h1>
+  <div class="hero-row">
+    <p class="rise d2">Делаю сайты для кофеен, гостевых домов и магазинов Крыма. Готовый сайт за 5-14 дней, без конструкторов и абонентской платы. Ниже три живых демо: откройте их с телефона, как это сделают ваши клиенты.</p>
+    <a href="#packs" class="btn rise d3">Смотреть примеры<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+<section class="packs" id="packs">
+  <article class="pack rise d3">
+    <a class="screen" href="vizitka/" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><iframe data-src="vizitka/" title="Превью сайта-визитки" loading="lazy" tabindex="-1"></iframe></a>
+    <div class="pack-body">
+      <div class="pack-top"><h2>Визитка</h2><span class="term">5 дней</span></div>
+      <p class="price"><small>от</small>7 000 ₽</p>
+      <p class="example">Пример: кофейня «Пирс 7», Ялта</p>
+      <ul class="incl">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Одна страница: о вас, услуги и цены, галерея, отзывы</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Форма заявки, кнопки звонка, Telegram и MAX</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Яндекс Карта с вашей точкой</li>
+      </ul>
+      <a href="vizitka/" class="btn">Смотреть демо<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="pack rise d4">
+    <a class="screen" href="guesthouse/" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><iframe data-src="guesthouse/" title="Превью сайта гостевого дома" loading="lazy" tabindex="-1"></iframe></a>
+    <div class="pack-body">
+      <div class="pack-top"><h2>Гостевой дом</h2><span class="term">7-10 дней</span></div>
+      <p class="price"><small>от</small>15 000 ₽</p>
+      <p class="example">Пример: «Белый камень», Судак</p>
+      <ul class="incl">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Номера с фото, ценами и удобствами</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Бронирование с календарём и расчётом стоимости</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Как добраться, отзывы, частые вопросы</li>
+      </ul>
+      <a href="guesthouse/" class="btn">Смотреть демо<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="pack rise d5">
+    <a class="screen" href="shop/" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><iframe data-src="shop/" title="Превью интернет-магазина" loading="lazy" tabindex="-1"></iframe></a>
+    <div class="pack-body">
+      <div class="pack-top"><h2>Интернет-магазин</h2><span class="term">14 дней</span></div>
+      <p class="price"><small>от</small>25 000 ₽</p>
+      <p class="example">Пример: магазин одежды «Графская», Севастополь</p>
+      <ul class="incl">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Каталог с категориями и фильтрами</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Карточки товаров, выбор размера и цвета</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Корзина и оформление заказа с доставкой</li>
+      </ul>
+      <a href="shop/" class="btn">Смотреть демо<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+</section>
+
+<section class="how">
+  <h2>Как работаем</h2>
+  <ol class="steps">
+    <li><b>Созваниваемся</b><span>15 минут: что за бизнес, кто клиенты, какие сайты нравятся.</span></li>
+    <li><b>Собираю тексты и фото</b><span>Помогу написать тексты, подберу фото, если своих пока нет.</span></li>
+    <li><b>Показываю сайт</b><span>Присылаю ссылку, вносим правки. Две итерации правок входят в цену.</span></li>
+    <li><b>Запускаем</b><span>Подключаю домен, Яндекс Карты и аналитику. Вы оплачиваете после запуска.</span></li>
+  </ol>
+  <div class="extra"><span>Домен и хостинг помогу оформить на вас</span><span>Заявки приходят в Telegram</span><span>Правки после запуска - от 500 ₽</span></div>
+</section>
+
+<section class="contact" id="contact">
   <div>
-    <h1 data-split>Сайты, которые приводят гостей и&nbsp;покупателей</h1>
-    <p class="roll" data-fx="up" style="transition-delay:.55s"><span>для</span>
-      <span class="roll-box" id="roll" aria-live="off">
-        <span class="on">кофеен</span><span>гостевых домов</span><span>магазинов</span><span>барбершопов</span><span>отелей</span>
-      </span>
-    </p>
-    <p class="lead" data-fx="up" style="transition-delay:.7s">Делаю сайты для малого бизнеса в Крыму: от Ялты до Севастополя. Готово за 5-14 дней, без конструкторов и абонентской платы. Справа и ниже - живые демо, их можно открыть с телефона, как это сделают ваши клиенты.</p>
-    <div class="cta-row" data-fx="up" style="transition-delay:.85s">
-      <a href="#packs" class="btn" data-magnetic="0.2">Смотреть примеры<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a href="https://t.me/antimony15" target="_blank" rel="noopener" class="btn btn-glass glass lg" data-magnetic="0.2">Обсудить в Telegram</a>
-    </div>
-    <div class="facts" data-stagger="up" data-step="110">
-      <div class="fact glass"><b data-count>5 дней</b><span>минимальный срок</span></div>
-      <div class="fact glass"><b>7 000 ₽</b><span>стартовая цена</span></div>
-      <div class="fact glass"><b>0 ₽</b><span>абонентская плата</span></div>
-    </div>
+    <h2>Расскажите о вашем бизнесе</h2>
+    <p>Отвечу в течение часа и скажу, какой пакет подойдёт и сколько это будет стоить именно для вас.</p>
   </div>
-
-  <div class="showcase" data-fx="scale" style="transition-delay:.3s">
-    <div class="phone glass lg" data-tilt="8">
-      <div class="phone-screen" id="phoneScreen">
-        <span class="notch"></span>
-        <iframe data-src="vizitka/" title="Демо: визитка кофейни" tabindex="-1" class="on"></iframe>
-        <iframe data-src="guesthouse/" title="Демо: гостевой дом" tabindex="-1"></iframe>
-        <iframe data-src="shop/" title="Демо: магазин одежды" tabindex="-1"></iframe>
-        <a class="phone-link" id="phoneLink" href="vizitka/" aria-label="Открыть демо целиком"></a>
-      </div>
-    </div>
-    <div class="seg glass" id="seg" role="tablist" aria-label="Переключить демо в телефоне">
-      <button class="on" role="tab" aria-selected="true" data-i="0">Кофейня<i></i></button>
-      <button role="tab" aria-selected="false" data-i="1">Гостевой дом<i></i></button>
-      <button role="tab" aria-selected="false" data-i="2">Магазин<i></i></button>
-    </div>
-  </div>
-</section>
-
-<div class="marquee glass" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Ялта</span><span>Алушта</span><span>Судак</span><span>Севастополь</span><span>Евпатория</span><span>Феодосия</span><span>Симферополь</span><span>Коктебель</span>
-    <span>Ялта</span><span>Алушта</span><span>Судак</span><span>Севастополь</span><span>Евпатория</span><span>Феодосия</span><span>Симферополь</span><span>Коктебель</span>
-  </div>
-</div>
-
-<section class="sec" id="packs">
-  <h2 class="h2" data-split>Три пакета под разные задачи</h2>
-  <p class="sec-lead" data-fx="up">Каждое демо - полностью рабочий сайт. Нажмите на любое, полистайте, попробуйте оформить бронь или заказ.</p>
-  <div class="packs" data-stagger="up" data-step="130">
-    <article class="pack glass" data-tilt="5">
-      <a class="screen" href="vizitka/" tabindex="-1" aria-hidden="true"><iframe data-src="vizitka/" title="Превью сайта-визитки" tabindex="-1"></iframe><span class="open glass">Открыть демо</span></a>
-      <div class="pack-body">
-        <div class="pack-top"><h3>Визитка</h3><span class="tag">5 дней</span></div>
-        <p class="price"><small>от</small>7 000 ₽</p>
-        <p class="example">Пример: кофейня «Пирс 7», Ялта</p>
-        <ul class="incl">
-          <li>Одна страница: о вас, услуги и цены, галерея, отзывы</li>
-          <li>Форма заявки, кнопки звонка, Telegram и MAX</li>
-          <li>Яндекс Карта с вашей точкой</li>
-        </ul>
-        <a href="vizitka/" class="btn" data-magnetic="0.12">Смотреть демо<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-
-    <article class="pack glass hot" data-tilt="5">
-      <a class="screen" href="guesthouse/" tabindex="-1" aria-hidden="true"><iframe data-src="guesthouse/" title="Превью сайта гостевого дома" tabindex="-1"></iframe><span class="open glass">Открыть демо</span></a>
-      <div class="pack-body">
-        <div class="pack-top"><h3>Гостевой дом</h3><span class="tag">7-10 дней</span></div>
-        <p class="price"><small>от</small>15 000 ₽</p>
-        <p class="example">Пример: «Белый камень», Судак</p>
-        <ul class="incl">
-          <li>Номера с фото, ценами и удобствами</li>
-          <li>Бронирование с календарём и расчётом стоимости</li>
-          <li>Как добраться, отзывы, частые вопросы</li>
-        </ul>
-        <a href="guesthouse/" class="btn" data-magnetic="0.12">Смотреть демо<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-
-    <article class="pack glass" data-tilt="5">
-      <a class="screen" href="shop/" tabindex="-1" aria-hidden="true"><iframe data-src="shop/" title="Превью интернет-магазина" tabindex="-1"></iframe><span class="open glass">Открыть демо</span></a>
-      <div class="pack-body">
-        <div class="pack-top"><h3>Интернет-магазин</h3><span class="tag">14 дней</span></div>
-        <p class="price"><small>от</small>25 000 ₽</p>
-        <p class="example">Пример: магазин одежды «Графская», Севастополь</p>
-        <ul class="incl">
-          <li>Каталог с категориями и фильтрами</li>
-          <li>Карточки товаров, выбор размера и цвета</li>
-          <li>Корзина и оформление заказа с доставкой</li>
-        </ul>
-        <a href="shop/" class="btn" data-magnetic="0.12">Смотреть демо<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<div class="how-wrap" id="how">
-  <div class="fx-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <section class="sec">
-    <h2 class="h2" data-split>Как работаем</h2>
-    <p class="sec-lead" data-fx="up">Четыре шага от первого сообщения до сайта, на который можно давать ссылку клиентам.</p>
-    <ol class="steps" data-stagger="up" data-step="120">
-      <li class="step glass lg" data-tilt="6"><em>Шаг 1</em><b>Созваниваемся</b><span>15 минут: что за бизнес, кто клиенты, какие сайты нравятся.</span></li>
-      <li class="step glass lg" data-tilt="6"><em>Шаг 2</em><b>Собираю тексты и фото</b><span>Помогу написать тексты и подберу фото, если своих пока нет.</span></li>
-      <li class="step glass lg" data-tilt="6"><em>Шаг 3</em><b>Показываю сайт</b><span>Присылаю ссылку, вносим правки. Две итерации правок входят в цену.</span></li>
-      <li class="step glass lg" data-tilt="6"><em>Шаг 4</em><b>Запускаем</b><span>Подключаю домен, Яндекс Карты и аналитику. Оплата после запуска.</span></li>
-    </ol>
-    <div class="extras" data-stagger="up" data-step="80">
-      <span>Домен и хостинг оформляю на вас</span>
-      <span>Заявки приходят в Telegram</span>
-      <span>Правки после запуска от 500 ₽</span>
-    </div>
-  </section>
-</div>
-
-<section class="sec faq" id="faq">
-  <div>
-    <h2 class="h2" data-split>Частые вопросы</h2>
-    <p class="sec-lead" data-fx="up">Не нашли ответ - напишите, отвечу в течение часа.</p>
-  </div>
-  <div class="qa" data-stagger="up" data-step="90">
-    <details class="glass"><summary>Что от меня нужно, чтобы начать?<i></i></summary><p>Название, адрес, телефон и пара фраз о бизнесе. Если есть фото и прайс - отлично. Если нет, подберу фото и помогу с текстами.</p></details>
-    <details class="glass"><summary>Смогу ли я сам менять цены и тексты?<i></i></summary><p>Мелкие правки делаю быстро и недорого, от 500 ₽. Если нужно менять часто, подключу простую админку, обсудим при созвоне.</p></details>
-    <details class="glass"><summary>Где будет жить сайт и сколько это стоит?<i></i></summary><p>Хостинг для таких сайтов бесплатный или стоит до 200 ₽ в месяц, домен в зоне .ru - около 300 ₽ в год. Всё оформляется на вас, а не на меня.</p></details>
-    <details class="glass"><summary>Будет ли сайт работать в Крыму без VPN?<i></i></summary><p>Да. Использую сервисы, которые нормально открываются в Крыму: Яндекс Карты, Telegram, MAX, российский хостинг.</p></details>
-    <details class="glass"><summary>Как проходит оплата?<i></i></summary><p>50% перед стартом, остальное после запуска, когда сайт вам нравится и работает на вашем домене.</p></details>
-  </div>
-</section>
-
-<section class="sec" id="contact">
-  <div class="contact glass lg" data-fx="scale">
-    <div>
-      <h2 class="h2" data-split>Расскажите о вашем бизнесе</h2>
-      <p>Отвечу в течение часа: какой пакет подойдёт и сколько это будет стоить именно для вас.</p>
-    </div>
-    <div class="links" data-stagger="right" data-step="110">
-      <a class="main" href="https://t.me/antimony15" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l9-7"/></svg></span><span><b>Telegram</b><small>@antimony15</small></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="tel:+79788992942"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><b>+7 978 899-29-42</b><small>позвонить</small></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="https://max.ru/[MAX]" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 18V6l8 7 8-7v12"/></svg></span><span><b>MAX</b><small>написать в мессенджер</small></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
+  <div class="links">
+    <a href="https://t.me/antimony15" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l9-7"/></svg>Telegram</span><small>@antimony15</small></a>
+    <a href="https://max.ru/[MAX]" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24"><path d="M4 18V6l8 7 8-7v12"/></svg>MAX</span><small>написать</small></a>
+    <a href="tel:+79788992942"><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Позвонить</span><small>+7 978 899-29-42</small></a>
   </div>
 </section>
 </main>
 
 <footer class="footer"><span>© 2026 Марк, разработка сайтов</span><span>Крым: Ялта, Алушта, Судак, Севастополь, Симферополь</span></footer>
 
-<script src="assets/fx.js"></script>
 <script>
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* rotating word */
-  var words = document.querySelectorAll('#roll span'), wi = 0, box = document.getElementById('roll');
-  function sizeRoll() { box.style.width = words[wi].offsetWidth + 'px'; }
-  box.style.transition = 'width .7s cubic-bezier(.16,1,.3,1)';
-  sizeRoll(); addEventListener('resize', sizeRoll);
-  if (!reduce) setInterval(function () {
-    var prev = words[wi]; wi = (wi + 1) % words.length;
-    prev.classList.remove('on'); prev.classList.add('out');
-    setTimeout(function () { prev.classList.remove('out'); }, 900);
-    words[wi].classList.add('on'); sizeRoll();
-  }, 2400);
-
-  /* scale live previews */
-  var shots = document.querySelectorAll('.screen iframe');
-  var phoneFrames = document.querySelectorAll('#phoneScreen iframe');
+  var frames = document.querySelectorAll('.screen iframe');
   function fit() {
-    shots.forEach(function (f) { f.style.transform = 'scale(' + (f.parentNode.clientWidth / 1280) + ')'; });
-    var sw = document.getElementById('phoneScreen').clientWidth;
-    phoneFrames.forEach(function (f) { f.style.setProperty('--s', sw / 375); f.style.height = (document.getElementById('phoneScreen').clientHeight / (sw / 375)) + 'px'; });
+    frames.forEach(function (f) { f.style.transform = 'scale(' + (f.parentNode.clientWidth / 1280) + ')'; });
   }
-  fit(); addEventListener('resize', fit);
-
-  /* lazy-load iframes */
+  fit(); window.addEventListener('resize', fit);
+  // load previews only when the card comes near the screen
   var load = function (f) { if (!f.src) f.src = f.dataset.src; };
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
-  }, { rootMargin: '300px' });
-  shots.forEach(function (f) { io.observe(f); });
-  load(phoneFrames[0]);
-  setTimeout(function () { phoneFrames.forEach(load); }, 1500);
-
-  /* phone demo switcher with autoplay */
-  var seg = document.getElementById('seg'), btns = seg.querySelectorAll('button'), cur = 0, timer;
-  var hrefs = ['vizitka/', 'guesthouse/', 'shop/'];
-  function go(i) {
-    cur = i;
-    btns.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', String(k === i)); var bar = b.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
-    phoneFrames.forEach(function (f, k) { load(f); f.classList.toggle('on', k === i); });
-    document.getElementById('phoneLink').href = hrefs[i];
-    clearTimeout(timer);
-    if (!reduce) timer = setTimeout(function () { go((cur + 1) % 3); }, 6000);
-  }
-  seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.i); });
-  var phone = document.querySelector('.phone');
-  phone.addEventListener('pointerenter', function () { clearTimeout(timer); seg.classList.add('paused'); });
-  phone.addEventListener('pointerleave', function () { seg.classList.remove('paused'); go(cur); });
-  go(0);
-
-  /* smooth FAQ */
-  document.querySelectorAll('.qa details').forEach(function (d) {
-    var sum = d.querySelector('summary'), body = d.querySelector('p');
-    sum.addEventListener('click', function (e) {
-      if (reduce || !body.animate) return;
-      e.preventDefault();
-      if (d.open) {
-        body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 350, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = function () { d.open = false; };
-      } else {
-        d.open = true;
-        body.animate([{ height: '0px', opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)' });
-      }
-    });
-  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '200px' });
+    frames.forEach(function (f) { io.observe(f); });
+  } else frames.forEach(load);
 })();
 </script>
 </body>
