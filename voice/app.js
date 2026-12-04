@@ -1,4 +1,4 @@
-import { Orb } from './orb.js?v=1796404341';
+import { Orb } from './orb.js?v=1796404480';
 
 // ---------- настройки ----------
 const CLAUDE_MODEL = 'claude-sonnet-5-5';
@@ -148,6 +148,28 @@ function unlockAudio() {
 document.addEventListener('touchend', unlockAudio, { passive: true });
 document.addEventListener('click', unlockAudio);
 
+// ---------- голос играет через обычный <audio>, а не web audio ----------
+// на айфоне <audio> не глушится переключателем "без звука" и всегда идёт в громкий динамик.
+// web audio используем только чтобы заранее посчитать громкость для пульсации шара.
+const voice = new Audio();
+voice.playsInline = true;
+voice.setAttribute('playsinline', '');
+voice.preload = 'auto';
+// крошечный беззвучный wav: проигрываем его на касании, и айфон потом разрешает play() без касания
+const SILENT_WAV = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+let voiceUnlocked = false;
+function unlockVoice() {
+  if (voiceUnlocked || !voice.paused) return;
+  voice.src = SILENT_WAV;
+  voice.play().then(() => { voiceUnlocked = true; voice.pause(); }).catch(() => {});
+}
+document.addEventListener('touchend', unlockVoice, { passive: true });
+document.addEventListener('click', unlockVoice);
+
+let envelope = null;   // громкость голоса по кадрам (60 в секунду), посчитана заранее
+const ENV_RATE = 60;
+let voiceUrl = null;
+
 // громкость каждый кадр -> css-переменная (свечение, кнопка) и рот
 let level = 0;
 let micAnalyser = null;
@@ -160,7 +182,14 @@ function rms(an) {
 }
 function tick() {
   let target = 0;
-  if (phase === 'speaking' && analyser) target = Math.min(1, rms(analyser) * 4.2);
+  if (phase === 'speaking') {
+    if (envelope) {
+      const i = Math.floor(voice.currentTime * ENV_RATE);
+      target = Math.min(1, (envelope[i] ?? 0) * 4.2);
+    } else {
+      target = 0.3 + Math.random() * 0.4; // не смогли посчитать - просто живая пульсация
+    }
+  }
   else if (phase === 'listening' && micAnalyser) target = Math.min(1, rms(micAnalyser) * 6) * 0.75;
   level += (target - level) * (target > level ? 0.45 : 0.12);
   app.style.setProperty('--lvl', level.toFixed(3));
@@ -180,7 +209,6 @@ let recorder = null;
 let chunks = [];
 let recStartedAt = 0;
 let starting = null;
-let source = null; // что сейчас играет
 let locked = false; // режим "тапнул - говорю без рук"
 
 function pickMime() {
@@ -192,7 +220,7 @@ async function startListening() {
   if (phase === 'thinking') return;
   if (!keys) { openKeys(); return; }
   audio();
-  if (source) { try { source.stop(); } catch {} source = null; } // перебиваю - норм
+  if (!voice.paused) voice.pause(); // перебиваю - норм
   showError('');
   buzz(12);
   go('listening');
@@ -351,35 +379,46 @@ async function synthesize(text) {
   return res.arrayBuffer();
 }
 
-async function play(arrayBuffer) {
-  const c = audio();
-  const decoded = await c.decodeAudioData(arrayBuffer);
-  if (phase !== 'thinking') return; // пока ждали, снова зажали кнопку
-  if (c.state !== 'running') {
-    try { await c.resume(); } catch {}
+function computeEnvelope(decoded) {
+  const data = decoded.getChannelData(0);
+  const step = Math.max(1, Math.floor(decoded.sampleRate / ENV_RATE));
+  const out = new Float32Array(Math.ceil(data.length / step));
+  for (let k = 0; k < out.length; k++) {
+    let sum = 0;
+    const end = Math.min(data.length, (k + 1) * step);
+    for (let i = k * step; i < end; i += 4) sum += data[i] * data[i];
+    out[k] = Math.sqrt(sum / Math.max(1, (end - k * step) / 4));
   }
-  if (c.state !== 'running') {
-    // браузер так и не дал включить звук - ждём любого касания и тогда говорим
-    showError('браузер не дал включить звук - коснись экрана');
+  return out;
+}
+
+async function play(arrayBuffer) {
+  // громкость для шара: декодируем копию (decodeAudioData портит исходный буфер)
+  envelope = null;
+  try {
+    const decoded = await audio().decodeAudioData(arrayBuffer.slice(0));
+    envelope = computeEnvelope(decoded);
+  } catch {}
+  if (phase !== 'thinking') return; // пока ждали, снова зажали кнопку
+
+  if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+  voiceUrl = URL.createObjectURL(new Blob([arrayBuffer], { type: 'audio/mpeg' }));
+  voice.src = voiceUrl;
+  voice.volume = 1;
+  voice.onended = () => { if (phase === 'speaking') go('idle'); };
+
+  try {
+    await voice.play();
+  } catch {
+    // браузер не дал включить звук без касания - ждём тап и тогда говорим
+    showError('коснись экрана, чтобы она заговорила');
     await new Promise((resolve) => {
-      const go = () => { c.resume().then(resolve, resolve); };
-      document.addEventListener('touchend', go, { once: true });
-      document.addEventListener('click', go, { once: true });
+      const once = () => { voice.play().then(resolve, resolve); };
+      document.addEventListener('touchend', once, { once: true });
+      document.addEventListener('click', once, { once: true });
     });
     showError('');
   }
-  const node = c.createBufferSource();
-  node.buffer = decoded;
-  const gain = c.createGain();
-  gain.gain.value = 1.4; // голос elevenlabs местами тихий
-  node.connect(gain);
-  gain.connect(analyser);
-  analyser.connect(c.destination);
-  node.onended = () => {
-    if (source === node) { source = null; if (phase === 'speaking') go('idle'); }
-  };
-  source = node;
-  node.start();
   buzz(15);
   go('speaking');
 }
