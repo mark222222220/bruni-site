@@ -56,7 +56,6 @@
   background:radial-gradient(120% 90% at var(--mx,25%) var(--my,0%),rgba(255,255,255,var(--g-spec,.28)) 0%,rgba(255,255,255,0) 55%);
   mix-blend-mode:soft-light;transition:opacity .4s}
 /* real refraction on desktop Chromium (Safari/Firefox fall back to blur) */
-.lg-ok .glass.lg{-webkit-backdrop-filter:url(#fx-lg) blur(var(--g-blur,18px)) saturate(var(--g-sat,190%));backdrop-filter:url(#fx-lg) blur(var(--g-blur,18px)) saturate(var(--g-sat,190%))}
 
 /* press feedback for glass buttons */
 .glass-press{transition:transform .35s var(--fx-ease)}
@@ -76,3 +75,7 @@
   .fx-blobs i{animation:none}
   .fx-glow,.fx-progress{display:none}
 }
+/* preview iframes on the portfolio: drop the expensive stuff */
+.fx-embed *,.fx-embed *::before,.fx-embed *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.fx-embed .ticker-track,.fx-embed .announce-track,.fx-embed .fx-blobs i{animation-play-state:paused!important}
+.fx-embed .fx-progress{display:none}

@@ -5,21 +5,9 @@
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   root.classList.add('fx-on');
 
-  /* real refraction filter: desktop Chromium only */
-  var brands = navigator.userAgentData && navigator.userAgentData.brands;
-  var chromium = !!(brands && brands.some(function (b) { return /Chrom/.test(b.brand); }));
-  if (chromium && fine && !reduce) {
-    var svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.style.cssText = 'position:absolute;width:0;height:0';
-    svg.innerHTML = '<filter id="fx-lg" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="noise"/>' +
-      '<feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter>';
-    body.appendChild(svg);
-    root.classList.add('lg-ok');
-  }
+  /* inside a preview iframe: no glass blur, no scroll work, everything shown at once */
+  var embed = false; try { embed = window.self !== window.top; } catch (e) { embed = true; }
+  if (embed) { root.classList.add('fx-embed'); reduce = true; fine = false; }
 
   /* ambient blobs */
   if (body.hasAttribute('data-blobs')) {
