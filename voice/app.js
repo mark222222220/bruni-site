@@ -1,4 +1,4 @@
-import { Orb } from './orb.js';
+import { Orb } from './orb.js?v=1796403916';
 
 // ---------- настройки ----------
 const CLAUDE_MODEL = 'claude-sonnet-5-5';
