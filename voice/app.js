@@ -1,4 +1,4 @@
-import { Orb } from './orb.js?v=1796406022';
+import { Orb } from './orb.js?v=1796406131';
 
 // =====================================================================
 // настройки
@@ -344,6 +344,8 @@ class Speaker {
   constructor() {
     this.queue = [];
     this.spoken = '';
+    this.shownBefore = '';    // текст уже прозвучавших кусков
+    this.onShow = null;       // (текст, который сейчас должен быть на экране)
     this.playing = false;
     this.finished = false;
     this.aborted = false;
@@ -355,7 +357,7 @@ class Speaker {
     const audioPromise = synthesize(text, this.spoken, this.ctrl.signal);
     audioPromise.catch(() => {});
     this.spoken += (this.spoken ? ' ' : '') + text;
-    this.queue.push(audioPromise);
+    this.queue.push({ audioPromise, text });
     if (!this.playing) this.loop();
   }
   finish() {
@@ -373,9 +375,12 @@ class Speaker {
     this.playing = true;
     try {
       while (this.queue.length && !this.aborted) {
-        const buffer = await this.queue.shift();
+        const { audioPromise, text } = this.queue.shift();
+        const buffer = await audioPromise;
         if (this.aborted) break;
-        await this.play(buffer);
+        await this.play(buffer, text);
+        this.shownBefore += (this.shownBefore ? ' ' : '') + text;
+        this.onShow?.(this.shownBefore);
       }
     } catch (e) {
       if (!this.aborted) showError(String(e?.message ?? e));
@@ -383,7 +388,22 @@ class Speaker {
     this.playing = false;
     if (this.finished || this.aborted) this.resolveDone();
   }
-  async play(buffer) {
+  // показывает кусок по словам в такт тому, как он звучит
+  follow(text, ended) {
+    let live = true;
+    ended.then(() => { live = false; });
+    const words = text.split(/(\s+)/);
+    const step = () => {
+      if (!live || this.aborted) return;
+      const d = voice.duration;
+      const frac = Number.isFinite(d) && d > 0 ? Math.min(1, voice.currentTime / d + 0.04) : 0;
+      const part = words.slice(0, Math.ceil(frac * words.length)).join('');
+      this.onShow?.(this.shownBefore + (this.shownBefore && part ? ' ' : '') + part);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  async play(buffer, text = '') {
     try {
       envelope = computeEnvelope(await audio().decodeAudioData(buffer.slice(0)));
     } catch {
@@ -408,6 +428,7 @@ class Speaker {
       showError('');
     }
     if (phase !== 'speaking' && !this.aborted) { buzz('start'); go('speaking'); }
+    this.follow(text, ended);
     await ended;
     URL.revokeObjectURL(url);
   }
@@ -658,15 +679,21 @@ async function ask(text, { via, speak }) {
   const bubble = renderChat();
   const chunker = new Chunker((chunk) => me.speaker?.say(chunk));
   let shown = '';
+  const display = (text) => {
+    if (turn !== me) return;
+    replyEl.textContent = text;
+    if (bubble) bubble.textContent = text;
+    renderCard();
+    if (chatOpen) chatList.scrollTop = chatList.scrollHeight;
+  };
+  // когда говорит - текст идёт за голосом, а не убегает вперёд
+  if (me.speaker) me.speaker.onShow = display;
   const onText = (delta) => {
     if (turn !== me) return;
     shown += delta;
     const clean = cleanSpeech(shown);
-    replyEl.textContent = clean;
     botMsg.text = clean;
-    if (bubble) bubble.textContent = clean;
-    renderCard();
-    if (chatOpen) chatList.scrollTop = chatList.scrollHeight;
+    if (!me.speaker) display(clean);
     chunker.push(delta);
   };
 
@@ -705,18 +732,21 @@ async function ask(text, { via, speak }) {
     if (me.speaker) {
       me.speaker.finish();
       await me.speaker.done;
+      display(botMsg.text);
     }
     if (turn === me) { turn = null; go('idle'); }
   } catch (e) {
     if (me.ctrl.signal.aborted) {
       // прервали - оставляем в переписке то, что успела сказать
       if (!botMsg.text) chat.splice(chat.indexOf(botMsg), 1);
+      else if (bubble) bubble.textContent = botMsg.text;
       saveChat();
       return;
     }
     if (!botMsg.text) chat.splice(chat.indexOf(botMsg), 1);
     saveChat();
     renderChat();
+    if (botMsg.text && turn === me) { replyEl.textContent = botMsg.text; renderCard(); }
     showError(String(e?.message ?? e));
     buzz('error');
     if (turn === me) { turn = null; me.speaker?.abort(); go('idle'); }
