@@ -1,4 +1,4 @@
-import { FaceRig } from './face.js';
+import { Orb } from './orb.js';
 
 // ---------- настройки ----------
 const CLAUDE_MODEL = 'claude-sonnet-5-5';
@@ -15,24 +15,36 @@ const SYSTEM_PROMPT = [
   'если вопрос непонятен или распознан криво - просто переспроси.',
 ].join(' ');
 
-const STATUS = { idle: 'держи кнопку и говори', listening: 'слушаю', thinking: 'думаю', speaking: 'говорю' };
+const STATUS = { idle: 'нажми на шар', listening: 'слушаю', thinking: 'думаю', speaking: 'говорю' };
 const MIN_RECORDING_MS = 350;
 
 // ---------- dom ----------
 const $ = (id) => document.getElementById(id);
 const app = $('app');
 const statusEl = $('status');
-const textEl = $('text');
+const statusPill = $('statusPill');
+const cardEl = $('card');
+const unfoldEl = $('unfold');
 const heardEl = $('heard');
 const replyEl = $('reply');
 const errorEl = $('error');
 const toggleEl = $('toggle');
-const talkBtn = $('talk');
 const keysDlg = $('keys');
 const keysForm = $('keysForm');
 
-const rig = new FaceRig($('face'), 'face/face.webp');
-window.__rig = rig; // для отладки
+const orbCanvas = $('orb');
+const orb = new Orb(orbCanvas);
+if (!orb.ok) app.classList.add('no-webgl');
+window.__orb = orb; // для отладки
+
+// css знает, где шар, чтобы статус встал прямо под ним
+function placeUi() {
+  const g = orb.geometry();
+  app.style.setProperty('--orb-y', `${g.y}px`);
+  app.style.setProperty('--orb-r', `${g.radius}px`);
+}
+placeUi();
+window.addEventListener('resize', placeUi);
 
 // ---------- ключи: только localStorage этого браузера ----------
 const KEY = 'golos.keys.v1';
@@ -68,22 +80,34 @@ let phase = 'idle';
 function go(next) {
   phase = next;
   app.dataset.phase = next;
-  statusEl.textContent = STATUS[next];
-  statusEl.classList.remove('flip');
-  void statusEl.offsetWidth;
-  statusEl.classList.add('flip');
-  rig.setTalking(next === 'speaking');
+  statusEl.textContent = next === 'listening' && locked ? 'слушаю · тапни, чтобы отправить' : STATUS[next];
+  statusPill.classList.remove('flip');
+  void statusPill.offsetWidth;
+  statusPill.classList.add('flip');
+  orb.setPhase(next);
+}
+
+// карточка с текстом: можно свернуть в маленькую пилюлю
+let folded = false;
+function renderCard() {
+  const has = Boolean(replyEl.textContent || errorEl.textContent);
+  const showCard = has && (!folded || errorEl.textContent);
+  cardEl.hidden = !showCard;
+  unfoldEl.hidden = !(has && folded && !errorEl.textContent);
 }
 function showError(msg) {
   errorEl.textContent = msg;
+  renderCard();
 }
-let textHidden = false;
-toggleEl.addEventListener('click', () => {
-  textHidden = !textHidden;
-  textEl.classList.toggle('hidden', textHidden);
-  toggleEl.textContent = textHidden ? 'показать текст' : 'скрыть текст';
-});
-const buzz = (ms) => navigator.vibrate?.(ms); // на айфоне вибрации из браузера нет
+toggleEl.addEventListener('click', () => { folded = true; renderCard(); });
+unfoldEl.addEventListener('click', () => { folded = false; renderCard(); });
+
+// тактильный отклик: андроид - vibrate, айфон (ios 18+) - щелчок переключателя-switch
+const hapticEl = $('haptic');
+function buzz(pattern) {
+  if (navigator.vibrate) navigator.vibrate(pattern);
+  else hapticEl.click();
+}
 
 // ---------- звук: один AudioContext, разблокируется касанием ----------
 let ctx = null;
@@ -124,6 +148,7 @@ document.addEventListener('click', unlockAudio);
 // громкость каждый кадр -> css-переменная (свечение, кнопка) и рот
 let level = 0;
 let micAnalyser = null;
+let lastPulse = 0;
 function rms(an) {
   an.getFloatTimeDomainData(buf);
   let sum = 0;
@@ -136,7 +161,12 @@ function tick() {
   else if (phase === 'listening' && micAnalyser) target = Math.min(1, rms(micAnalyser) * 6) * 0.75;
   level += (target - level) * (target > level ? 0.45 : 0.12);
   app.style.setProperty('--lvl', level.toFixed(3));
-  rig.setLevel(level);
+  orb.setLevel(level);
+  // андроид: шар "дрожит" и в руке, пока громко говоришь
+  if (phase === 'listening' && navigator.vibrate && level > 0.3 && performance.now() - lastPulse > 140) {
+    lastPulse = performance.now();
+    navigator.vibrate(Math.round(6 + level * 14));
+  }
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -148,6 +178,7 @@ let chunks = [];
 let recStartedAt = 0;
 let starting = null;
 let source = null; // что сейчас играет
+let locked = false; // режим "тапнул - говорю без рук"
 
 function pickMime() {
   const options = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
@@ -180,6 +211,7 @@ async function startListening() {
     recStartedAt = Date.now();
   })();
   starting.catch((e) => {
+    locked = false;
     showError(e?.name === 'NotAllowedError' ? 'нужен доступ к микрофону - разреши в настройках браузера' : `микрофон: ${e?.message ?? e}`);
     releaseMic();
     go('idle');
@@ -203,6 +235,7 @@ function stopRecorder() {
 
 async function stopListening() {
   if (phase !== 'listening') return;
+  locked = false;
   unlockAudio();
   buzz(8);
   go('thinking');
@@ -217,11 +250,12 @@ async function stopListening() {
     const heard = await transcribe(blob);
     if (!heard) { showError('ничего не расслышал, попробуй ещё раз'); go('idle'); return; }
     heardEl.textContent = `ты: ${heard}`;
+    replyEl.textContent = '';
+    renderCard();
 
     const reply = await askClaude(heard);
     replyEl.textContent = reply;
-    replyEl.classList.remove('in'); void replyEl.offsetWidth; replyEl.classList.add('in');
-    toggleEl.hidden = false;
+    renderCard();
 
     const mp3 = await synthesize(reply);
     await play(mp3);
@@ -347,18 +381,61 @@ async function play(arrayBuffer) {
   go('speaking');
 }
 
-// ---------- кнопка: держи-говори ----------
-talkBtn.addEventListener('pointerdown', (e) => {
+// ---------- шар: держи-говори, или тап = говорю без рук ----------
+const TAP_MS = 260;
+let downAt = 0;
+let ignoreUp = false;
+let activePointer = null;
+
+orbCanvas.addEventListener('pointerdown', (e) => {
+  if (!orb.hit(e.clientX, e.clientY)) return;
   e.preventDefault();
-  talkBtn.setPointerCapture?.(e.pointerId);
+  activePointer = e.pointerId;
+  orbCanvas.setPointerCapture?.(e.pointerId);
+  orb.tap();
+  orb.setPressed(true);
+  if (phase === 'listening' && locked) {
+    // второй тап в режиме без рук - отправляем
+    ignoreUp = true;
+    stopListening();
+    return;
+  }
+  if (phase === 'thinking') { ignoreUp = true; return; }
+  ignoreUp = false;
+  downAt = performance.now();
   startListening();
 });
-for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-  talkBtn.addEventListener(ev, () => stopListening());
+
+function release(e) {
+  if (e.pointerId !== activePointer) return;
+  activePointer = null;
+  orb.setPressed(false);
+  if (ignoreUp) { ignoreUp = false; return; }
+  if (phase !== 'listening') return;
+  if (performance.now() - downAt < TAP_MS) {
+    // короткий тап: продолжаем слушать без пальца
+    locked = true;
+    unlockAudio();
+    buzz(10);
+    go('listening');
+    return;
+  }
+  stopListening();
 }
-talkBtn.addEventListener('contextmenu', (e) => e.preventDefault());
-// с компа можно держать пробел
-window.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat && !keysDlg.open) { e.preventDefault(); startListening(); } });
-window.addEventListener('keyup', (e) => { if (e.code === 'Space' && !keysDlg.open) stopListening(); });
+for (const ev of ['pointerup', 'pointercancel']) orbCanvas.addEventListener(ev, release);
+orbCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+orbCanvas.addEventListener('pointermove', (e) => {
+  orbCanvas.style.cursor = orb.hit(e.clientX, e.clientY) ? 'pointer' : 'default';
+});
+
+// с компа: держи пробел
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || e.repeat || keysDlg.open) return;
+  e.preventDefault();
+  orb.tap();
+  if (phase === 'listening' && locked) stopListening();
+  else startListening();
+});
+window.addEventListener('keyup', (e) => { if (e.code === 'Space' && !keysDlg.open && !locked) stopListening(); });
 
 go('idle');
