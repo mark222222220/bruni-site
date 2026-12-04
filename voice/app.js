@@ -96,9 +96,30 @@ function audio() {
     analyser.fftSize = 1024;
     buf = new Float32Array(analyser.fftSize);
   }
-  if (ctx.state !== 'running') ctx.resume();
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   return ctx;
 }
+
+// айфон: звук web audio по умолчанию глушится переключателем "без звука" сбоку,
+// а во время записи уходит в разговорный динамик. audio session api (safari 16.4+) это лечит.
+function audioSession(type) {
+  try { if (navigator.audioSession) navigator.audioSession.type = type; } catch {}
+}
+
+// айфон разблокирует звук только на отпускание пальца (touchend), а не на нажатие.
+// поэтому на отпускании ещё раз будим контекст и проигрываем тишину.
+function unlockAudio() {
+  const c = audio();
+  try {
+    const silent = c.createBuffer(1, 1, 22050);
+    const node = c.createBufferSource();
+    node.buffer = silent;
+    node.connect(c.destination);
+    node.start(0);
+  } catch {}
+}
+document.addEventListener('touchend', unlockAudio, { passive: true });
+document.addEventListener('click', unlockAudio);
 
 // громкость каждый кадр -> css-переменная (свечение, кнопка) и рот
 let level = 0;
@@ -142,6 +163,7 @@ async function startListening() {
   buzz(12);
   go('listening');
 
+  audioSession('play-and-record');
   starting = (async () => {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
@@ -165,6 +187,7 @@ async function startListening() {
 }
 
 function releaseMic() {
+  audioSession('playback');
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   micAnalyser = null;
@@ -180,6 +203,7 @@ function stopRecorder() {
 
 async function stopListening() {
   if (phase !== 'listening') return;
+  unlockAudio();
   buzz(8);
   go('thinking');
   try {
@@ -187,6 +211,7 @@ async function stopListening() {
     const tooShort = Date.now() - recStartedAt < MIN_RECORDING_MS;
     const blob = await stopRecorder();
     releaseMic();
+    audioSession('playback'); // громкий динамик и игнор беззвучного режима
     if (tooShort || !blob || blob.size < 1000) { go('idle'); return; }
 
     const heard = await transcribe(blob);
@@ -293,9 +318,25 @@ async function play(arrayBuffer) {
   const c = audio();
   const decoded = await c.decodeAudioData(arrayBuffer);
   if (phase !== 'thinking') return; // пока ждали, снова зажали кнопку
+  if (c.state !== 'running') {
+    try { await c.resume(); } catch {}
+  }
+  if (c.state !== 'running') {
+    // браузер так и не дал включить звук - ждём любого касания и тогда говорим
+    showError('браузер не дал включить звук - коснись экрана');
+    await new Promise((resolve) => {
+      const go = () => { c.resume().then(resolve, resolve); };
+      document.addEventListener('touchend', go, { once: true });
+      document.addEventListener('click', go, { once: true });
+    });
+    showError('');
+  }
   const node = c.createBufferSource();
   node.buffer = decoded;
-  node.connect(analyser);
+  const gain = c.createGain();
+  gain.gain.value = 1.4; // голос elevenlabs местами тихий
+  node.connect(gain);
+  gain.connect(analyser);
   analyser.connect(c.destination);
   node.onended = () => {
     if (source === node) { source = null; if (phase === 'speaking') go('idle'); }
