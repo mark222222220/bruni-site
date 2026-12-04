@@ -8,13 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-progress>
 
-<div class="announce">Бесплатная доставка по Севастополю от 10 000 ₽. Примерка в шоуруме на Большой Морской</div>
+<div class="announce" aria-label="Бесплатная доставка по Севастополю от 10 000 ₽. Примерка в шоуруме на Большой Морской"><div class="announce-track" aria-hidden="true"><span>Бесплатная доставка по Севастополю от 10 000 ₽</span><span>Примерка в шоуруме на Большой Морской, 21</span><span>Возврат 14 дней</span><span>Подгонка по фигуре бесплатно</span><span>Бесплатная доставка по Севастополю от 10 000 ₽</span><span>Примерка в шоуруме на Большой Морской, 21</span><span>Возврат 14 дней</span><span>Подгонка по фигуре бесплатно</span></div></div>
 
-<header class="top" id="top">
+<header class="top glass" id="top">
   <button class="icon-btn burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
     <svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
   </button>
@@ -38,27 +39,28 @@
 <main>
 <section class="hero">
   <div class="hero-copy">
-    <h1 class="hero-title">Одежда, сшитая в&nbsp;Севастополе для южного города</h1>
-    <p class="hero-lead">Лён, хлопок и мягкая шерсть. Небольшие тиражи, своё производство на Корабельной стороне.</p>
-    <a href="#catalog" class="btn">Смотреть каталог</a>
+    <h1 class="hero-title" data-split>Одежда, сшитая в&nbsp;Севастополе для южного города</h1>
+    <p class="hero-lead" data-fx="up" style="transition-delay:.5s">Лён, хлопок и мягкая шерсть. Небольшие тиражи, своё производство на Корабельной стороне.</p>
+    <a href="#catalog" class="btn" data-fx="up" data-magnetic="0.2" style="transition-delay:.65s">Смотреть каталог</a>
   </div>
-  <figure class="hero-main ph" data-ph="Фото: модель в льняном платье на Графской пристани" style="--tone:#E9E3D8">
-    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=75" alt="Модель в льняном платье" onerror="this.remove()">
+  <figure class="hero-main ph" data-fx="clip" data-ph="Фото: модель в льняном платье на Графской пристани" style="--tone:#E9E3D8">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=75" alt="Модель в льняном платье" data-parallax="-0.06" onerror="this.remove()">
+    <button type="button" class="look glass lg" data-look="1"><span class="look-dot"></span><span><b>Платье-рубашка «Херсонес»</b><small>7 900 ₽, лён</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </figure>
-  <figure class="hero-side ph" data-ph="Фото: детали ткани, лён крупным планом" style="--tone:#D9D6CE">
-    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=70" alt="Вешалка с одеждой" onerror="this.remove()">
+  <figure class="hero-side ph" data-fx="clip" style="transition-delay:.2s" data-ph="Фото: детали ткани, лён крупным планом" style="--tone:#D9D6CE">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=70" alt="Вешалка с одеждой" data-parallax="0.05" onerror="this.remove()">
   </figure>
 </section>
 
 <section class="catalog" id="catalog">
   <div class="cat-head">
-    <h2 class="h2">Каталог</h2>
+    <h2 class="h2" data-split>Каталог</h2>
     <p class="cat-count" id="resultCount"></p>
   </div>
 
   <div class="cats" role="tablist" aria-label="Категории" id="cats"></div>
 
-  <div class="toolbar">
+  <div class="toolbar glass">
     <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">
       <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
       Фильтры<span id="filterBadge"></span>
@@ -92,14 +94,14 @@
 </section>
 
 <section class="about" id="about">
-  <figure class="about-ph ph" data-ph="Фото: швейный цех, мастер за работой" style="--tone:#E3DFD6">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=70" alt="Пошив одежды" onerror="this.remove()">
+  <figure class="about-ph ph" data-fx="clip" data-ph="Фото: швейный цех, мастер за работой" style="--tone:#E3DFD6">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=70" alt="Пошив одежды" data-parallax="-0.07" onerror="this.remove()">
   </figure>
   <div class="about-text">
-    <h2 class="h2">О бренде</h2>
-    <p>«Графская» начиналась в 2017 году с трёх льняных платьев, которые Вера Соколова шила для подруг. Сейчас у нас свой цех на двенадцать швей на Корабельной стороне и шоурум в доме 1912 года на Большой Морской.</p>
-    <p>Мы шьём то, что сами носим в Севастополе: одежду, в которой не жарко в июле, удобно на ветру у Херсонеса и не стыдно прийти в театр Луначарского.</p>
-    <dl class="about-facts">
+    <h2 class="h2" data-split>О бренде</h2>
+    <p data-fx="up">«Графская» начиналась в 2017 году с трёх льняных платьев, которые Вера Соколова шила для подруг. Сейчас у нас свой цех на двенадцать швей на Корабельной стороне и шоурум в доме 1912 года на Большой Морской.</p>
+    <p data-fx="up">Мы шьём то, что сами носим в Севастополе: одежду, в которой не жарко в июле, удобно на ветру у Херсонеса и не стыдно прийти в театр Луначарского.</p>
+    <dl class="about-facts" data-stagger="up" data-step="110">
       <div><dt>Ткани</dt><dd>лён из Костромы, хлопок и шерсть из Италии</dd></div>
       <div><dt>Тираж</dt><dd>не больше 60 вещей одной модели</dd></div>
       <div><dt>Подгонка</dt><dd>укоротим брюки и рукава бесплатно</dd></div>
@@ -108,8 +110,8 @@
 </section>
 
 <section class="delivery" id="delivery">
-  <h2 class="h2">Доставка и возврат</h2>
-  <div class="del-grid">
+  <h2 class="h2" data-split>Доставка и возврат</h2>
+  <div class="del-grid" data-stagger="up" data-step="110">
     <div><svg viewBox="0 0 32 32"><path d="M4 26V12l12-7 12 7v14z"/><path d="M12 26v-8h8v8"/></svg><b>Самовывоз из шоурума</b><p>Бесплатно, в день заказа. Можно примерить и сразу заменить размер.</p></div>
     <div><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><b>Курьер по Севастополю</b><p>300 ₽, бесплатно от 10 000 ₽. Привезём на следующий день с 10 до 21.</p></div>
     <div><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="16" rx="2"/><path d="M5 14h22M11 9V6h10v3"/></svg><b>СДЭК по Крыму и России</b><p>От 450 ₽, 2-6 дней. Примерка перед оплатой в пунктах выдачи.</p></div>
@@ -119,10 +121,10 @@
 
 <section class="contacts" id="contacts">
   <div>
-    <h2 class="h2">Шоурум</h2>
+    <h2 class="h2" data-split>Шоурум</h2>
     <p class="addr">Севастополь, ул. Большая Морская, 21<br>Ежедневно с 10:00 до 20:00</p>
   </div>
-  <div class="contact-links">
+  <div class="contact-links" data-stagger="up" data-step="90">
     <a href="tel:[ТЕЛЕФОН]"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>[ТЕЛЕФОН]</a>
     <a href="https://t.me/[TELEGRAM]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l9-7"/></svg>Telegram</a>
     <a href="https://max.ru/[MAX]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 18V6l8 7 8-7v12"/></svg>MAX</a>
@@ -138,7 +140,7 @@
 <!-- product modal -->
 <div class="overlay" id="overlay" hidden></div>
 <div class="modal" id="product" role="dialog" aria-modal="true" aria-labelledby="pName" hidden>
-  <button class="icon-btn close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="icon-btn close glass glass-press" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="pm-gallery">
     <div class="pm-track" id="pTrack"></div>
     <button class="pm-arrow prev" id="pPrev" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -172,7 +174,7 @@
 </div>
 
 <!-- cart drawer -->
-<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+<aside class="drawer glass" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
   <div class="drawer-head">
     <h3 id="cartTitle">Корзина</h3>
     <button class="icon-btn" data-close aria-label="Закрыть корзину"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -192,7 +194,7 @@
 
 <!-- checkout -->
 <div class="modal checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
-  <button class="icon-btn close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="icon-btn close glass glass-press" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <form class="co-form" id="coForm" novalidate>
     <h3 id="coTitle">Оформление заказа</h3>
     <label class="field"><span>Имя</span><input name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
@@ -223,8 +225,9 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
+<script src="fx.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

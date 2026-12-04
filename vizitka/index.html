@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-blobs data-progress data-glow>
 
 <header class="top" id="top">
   <a href="#hero" class="logo" aria-label="Пирс 7, на главную">
@@ -39,13 +40,13 @@
     </h1>
     <p class="hero-lead">Варим зерно собственной обжарки, печём круассаны с утра и держим восемь столиков у самого парапета. Приходите на завтрак или на закат.</p>
     <div class="hero-actions">
-      <a href="#book" class="btn btn-accent">Забронировать столик</a>
-      <a href="#menu" class="btn btn-ghost">Посмотреть меню</a>
+      <a href="#book" class="btn btn-accent" data-magnetic>Забронировать столик</a>
+      <a href="#menu" class="btn btn-ghost glass" data-magnetic>Посмотреть меню</a>
     </div>
   </div>
   <figure class="hero-photo ph" data-ph="Фото: капучино на парапете набережной, на фоне море">
-    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=75" alt="Чашка кофе на фоне моря" onerror="this.remove()">
-    <figcaption class="hero-badge">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=75" data-parallax="-0.08" alt="Чашка кофе на фоне моря" onerror="this.remove()">
+    <figcaption class="hero-badge glass lg">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       Закат сегодня в <b id="sunset">17:05</b>
     </figcaption>
@@ -60,13 +61,13 @@
 </div>
 
 <section class="about" id="about">
-  <h2 class="h2 reveal">Маленькая кофейня, которая работает как большая обжарочная</h2>
+  <h2 class="h2" data-split>Маленькая кофейня, которая работает как большая обжарочная</h2>
   <div class="about-grid">
-    <p class="about-text reveal">Мы открылись в 2019 году в бывшей будке лодочного проката. Сейчас у нас свой ростер на 5 кг в Массандре: обжариваем Эфиопию, Колумбию и Бразилию каждые четыре дня, поэтому в чашке всегда свежий кофе, а не тот, что полгода ехал на склад.</p>
-    <p class="about-text reveal">Бариста Лёша и Настя знают по имени половину постоянных гостей. Если не знаете, что выбрать, просто скажите, что любите, и вам сварят именно это.</p>
-    <dl class="facts reveal">
-      <div><dt>4 дня</dt><dd>максимальный возраст зерна после обжарки</dd></div>
-      <div><dt>8</dt><dd>столиков у парапета, ещё 12 внутри</dd></div>
+    <p class="about-text" data-fx="blur">Мы открылись в 2019 году в бывшей будке лодочного проката. Сейчас у нас свой ростер на 5 кг в Массандре: обжариваем Эфиопию, Колумбию и Бразилию каждые четыре дня, поэтому в чашке всегда свежий кофе, а не тот, что полгода ехал на склад.</p>
+    <p class="about-text" data-fx="blur">Бариста Лёша и Настя знают по имени половину постоянных гостей. Если не знаете, что выбрать, просто скажите, что любите, и вам сварят именно это.</p>
+    <dl class="facts" data-stagger="up" data-step="140">
+      <div><dt data-count>4 дня</dt><dd>максимальный возраст зерна после обжарки</dd></div>
+      <div><dt data-count>8</dt><dd>столиков у парапета, ещё 12 внутри</dd></div>
       <div><dt>7:30</dt><dd>открываемся, пока набережная ещё пустая</dd></div>
     </dl>
   </div>
@@ -74,8 +75,8 @@
 
 <section class="menu" id="menu">
   <div class="menu-head">
-    <h2 class="h2 reveal">Меню</h2>
-    <div class="tabs" role="tablist" aria-label="Разделы меню">
+    <h2 class="h2" data-split>Меню</h2>
+    <div class="tabs glass" role="tablist" aria-label="Разделы меню">
       <button role="tab" aria-selected="true" data-tab="coffee">Кофе</button>
       <button role="tab" aria-selected="false" data-tab="other">Не кофе</button>
       <button role="tab" aria-selected="false" data-tab="food">Еда и десерты</button>
@@ -112,12 +113,12 @@
       <li><span class="name">Пахлава по-ялтински<small>грецкий орех, мёд</small></span><span class="dots"></span><span class="price">220 ₽</span></li>
     </ul>
   </div>
-  <p class="menu-note">Зерно собственной обжарки на вынос - 250 г от 690 ₽. Смелем под вашу турку или кофемашину.</p>
+  <p class="menu-note" data-fx="up">Зерно собственной обжарки на вынос - 250 г от 690 ₽. Смелем под вашу турку или кофемашину.</p>
 </section>
 
 <section class="gallery" id="gallery">
-  <h2 class="h2 reveal">Как у нас</h2>
-  <div class="gallery-grid">
+  <h2 class="h2" data-split>Как у нас</h2>
+  <div class="gallery-grid" data-stagger="clip" data-step="120">
     <figure class="ph g1" data-ph="Фото: бариста наливает латте-арт"><img loading="lazy" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=70" alt="Бариста готовит капучино" onerror="this.remove()"></figure>
     <figure class="ph g2" data-ph="Фото: зал кофейни, деревянные столы"><img loading="lazy" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=70" alt="Зал кофейни" onerror="this.remove()"></figure>
     <figure class="ph g3" data-ph="Фото: свежеобжаренное зерно"><img loading="lazy" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=70" alt="Кофейное зерно" onerror="this.remove()"></figure>
@@ -127,50 +128,50 @@
 </section>
 
 <section class="reviews" id="reviews">
-  <h2 class="h2 reveal">Что говорят гости</h2>
-  <div class="reviews-track">
-    <blockquote class="review reveal">
+  <h2 class="h2" data-split>Что говорят гости</h2>
+  <div class="reviews-track" data-stagger="up" data-step="120">
+    <blockquote class="review glass" data-tilt="7">
       <p>Ходим сюда каждое утро весь отпуск. Флэт уайт лучший в Ялте, а сырники с инжирным вареньем - отдельная любовь.</p>
       <footer><b>Ирина</b><span>Москва, отдыхала в августе</span></footer>
     </blockquote>
-    <blockquote class="review reveal">
+    <blockquote class="review glass" data-tilt="7">
       <p>Живу на Пушкинской, это моя кофейня по умолчанию. Зерно для дома тоже беру тут: Эфиопия у них прямо цветочная.</p>
       <footer><b>Андрей</b><span>Ялта</span></footer>
     </blockquote>
-    <blockquote class="review reveal">
+    <blockquote class="review glass" data-tilt="7">
       <p>Попросили столик на закат за день, посадили у самого парапета и даже держали его 15 минут, пока мы шли с канатки.</p>
       <footer><b>Катя и Денис</b><span>Санкт-Петербург</span></footer>
     </blockquote>
   </div>
-  <p class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg> 4,9 на Яндекс Картах, 612 оценок</p>
+  <p class="rating" data-fx="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg> 4,9 на Яндекс Картах, 612 оценок</p>
 </section>
 
 <section class="contacts" id="contacts">
   <div class="contacts-info">
-    <h2 class="h2 reveal">Где нас найти</h2>
-    <dl class="info-list">
+    <h2 class="h2" data-split>Где нас найти</h2>
+    <dl class="info-list" data-stagger="left" data-step="100">
       <div><dt>Адрес</dt><dd>Ялта, набережная имени Ленина, 7<br>напротив морского вокзала</dd></div>
       <div><dt>Часы</dt><dd>Каждый день 7:30 - 23:00<br>завтраки до 15:00</dd></div>
       <div><dt>Телефон</dt><dd><a href="tel:[ТЕЛЕФОН]">[ТЕЛЕФОН]</a></dd></div>
     </dl>
     <div class="messengers">
-      <a class="msg" href="tel:[ТЕЛЕФОН]" aria-label="Позвонить">
+      <a class="msg glass glass-press" href="tel:[ТЕЛЕФОН]" aria-label="Позвонить">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Позвонить</a>
-      <a class="msg" href="https://t.me/[TELEGRAM]" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+      <a class="msg glass glass-press" href="https://t.me/[TELEGRAM]" target="_blank" rel="noopener" aria-label="Написать в Telegram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z M9 13l9-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Telegram</a>
-      <a class="msg" href="https://max.ru/[MAX]" target="_blank" rel="noopener" aria-label="Написать в MAX">
+      <a class="msg glass glass-press" href="https://max.ru/[MAX]" target="_blank" rel="noopener" aria-label="Написать в MAX">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>MAX</a>
     </div>
   </div>
-  <div class="map">
+  <div class="map" data-fx="scale">
     <iframe title="Карта: Пирс 7 на набережной Ялты" src="https://yandex.ru/map-widget/v1/?ll=34.1690%2C44.4960&z=16&pt=34.1690%2C44.4960%2Cpm2orm" loading="lazy" allowfullscreen></iframe>
   </div>
 </section>
 
 <section class="book" id="book">
   <div class="book-intro">
-    <h2 class="h2 reveal">Забронировать столик</h2>
-    <p>Оставьте заявку, и мы перезвоним в течение 15 минут, чтобы подтвердить бронь. Столики у парапета держим 15 минут после назначенного времени.</p>
+    <h2 class="h2" data-split>Забронировать столик</h2>
+    <p data-fx="up">Оставьте заявку, и мы перезвоним в течение 15 минут, чтобы подтвердить бронь. Столики у парапета держим 15 минут после назначенного времени.</p>
   </div>
   <form class="form" id="bookForm" novalidate>
     <label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться"></label>
@@ -189,10 +190,10 @@
       <label><input type="radio" name="place" value="Неважно"><span>Неважно</span></label>
     </fieldset>
     <label class="field"><span>Комментарий</span><textarea name="comment" rows="3" placeholder="День рождения, нужен детский стул, придём с собакой..."></textarea></label>
-    <button type="submit" class="btn btn-accent btn-wide">Отправить заявку</button>
+    <button type="submit" class="btn btn-accent btn-wide" data-magnetic="0.12">Отправить заявку</button>
     <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку контактных данных.</p>
 
-    <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+    <div class="form-success glass" id="formSuccess" role="status" aria-live="polite" hidden>
       <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h3>Заявка отправлена</h3>
       <p id="successText">Перезвоним в течение 15 минут, чтобы подтвердить столик.</p>
@@ -202,11 +203,18 @@
 </section>
 </main>
 
+<nav class="fab glass lg" id="fab" aria-label="Быстрая связь">
+  <a href="tel:+79788992942" aria-label="Позвонить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+  <a href="https://t.me/antimony15" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l9-7"/></svg></a>
+  <a href="#book" class="fab-main">Забронировать</a>
+</nav>
+
 <footer class="footer">
   <p>© 2026 Пирс 7, Ялта</p>
   <p class="credit"><a href="../index.html">Демо-сайт. Разработка: Марк</a></p>
 </footer>
 
+<script src="fx.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

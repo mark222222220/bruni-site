@@ -40,7 +40,12 @@
 
   /* header + menu */
   var top = $('top'), nav = $('nav'), burger = $('burger');
-  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 60); }
+  var fab = document.getElementById('fab'), bookSec = document.getElementById('booking');
+  function onScroll() {
+    var y = window.scrollY;
+    top.classList.toggle('scrolled', y > 60);
+    if (fab) { var b = bookSec.getBoundingClientRect(); fab.classList.toggle('show', y > innerHeight * 0.7 && !(b.top < innerHeight * 0.6 && b.bottom > 200)); }
+  }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   function setMenu(open) {
     nav.classList.toggle('open', open); top.classList.toggle('menu-open', open);
@@ -53,9 +58,10 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   /* rooms */
-  $('roomsGrid').innerHTML = ROOMS.map(function (r) {
-    return '<article class="room reveal">' +
-      '<figure class="room-photo ph" data-ph="Фото номера: ' + r.name.toLowerCase() + '"><img loading="lazy" src="' + IMG(r.img, 1100) + '" alt="' + r.name + '" onerror="this.remove()"></figure>' +
+  $('roomsGrid').innerHTML = ROOMS.map(function (r, i) {
+    return '<article class="room" data-fx="up" data-tilt="4" style="transition-delay:' + (i % 2) * 120 + 'ms">' +
+      '<figure class="room-photo ph" data-ph="Фото номера: ' + r.name.toLowerCase() + '"><img loading="lazy" src="' + IMG(r.img, 1100) + '" alt="' + r.name + '" onerror="this.remove()">' +
+      '<span class="room-chip glass">' + r.tags[2][1] + '</span></figure>' +
       '<div class="room-body"><div class="room-top"><h3>' + r.name + '</h3><p class="room-price"><b>' + rub(r.price) + '</b>за ночь</p></div>' +
       '<p class="room-desc">' + r.desc + '</p>' +
       '<ul class="room-tags">' + r.tags.map(function (t) { return '<li>' + ICONS[t[0]] + t[1] + '</li>'; }).join('') + '</ul>' +
@@ -250,14 +256,25 @@
     $('booking').scrollIntoView({ behavior: 'smooth' });
   });
 
-  /* reveal */
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-  } else items.forEach(function (el) { el.classList.add('in'); });
+  /* rooms were rendered after fx.js ran: hand them to the observer */
+  document.querySelectorAll('#roomsGrid .room').forEach(function (el) { if (window.fxObserve) window.fxObserve(el); });
+
+  /* smooth FAQ open/close */
+  document.querySelectorAll('.faq-list details').forEach(function (d) {
+    var sum = d.querySelector('summary'), body = d.querySelector('p');
+    sum.addEventListener('click', function (e) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !body.animate) return;
+      e.preventDefault();
+      if (d.open) {
+        var h = body.offsetHeight;
+        body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 350, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = function () { d.open = false; };
+      } else {
+        d.open = true;
+        var h2 = body.offsetHeight;
+        body.animate([{ height: '0px', opacity: 0 }, { height: h2 + 'px', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
+    });
+  });
 
   renderCal(); update();
 })();

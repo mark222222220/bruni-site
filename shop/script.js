@@ -125,7 +125,7 @@
 
     $('grid').innerHTML = list.map(function (p, i) {
       var tone = C[p.colors[0]][1];
-      return '<article class="card" data-id="' + p.id + '" style="animation-delay:' + Math.min(i, 8) * 40 + 'ms">' +
+      return '<article class="card" data-id="' + p.id + '" data-fx="up" style="transition-delay:' + (i % 4) * 90 + 'ms">' +
         '<div class="card-img ph" style="--tone:' + tone + '" data-ph="Фото: ' + p.name.toLowerCase() + '">' +
         '<img loading="lazy" src="' + U(p.img[0], 700) + '" alt="' + p.name + '" onerror="this.remove()">' +
         '<img class="alt" loading="lazy" src="' + U(p.img[1], 700) + '" alt="" onerror="this.remove()">' +
@@ -134,6 +134,7 @@
         '<div class="card-body"><a href="#" class="card-name" data-open>' + p.name + '</a><span class="card-price">' + rub(p.price) + '</span>' +
         '<span class="card-dots">' + p.colors.map(function (c) { return '<i style="background:' + C[c][1] + '" title="' + C[c][0] + '"></i>'; }).join('') + '</span></div></article>';
     }).join('');
+    $('grid').querySelectorAll('.card').forEach(function (c) { if (window.fxObserve) window.fxObserve(c); });
     $('empty').hidden = list.length > 0;
     $('resultCount').textContent = list.length + ' ' + plural(list.length, 'модель', 'модели', 'моделей');
     var active = f.sizes.length + (f.max < MAXP ? 1 : 0);
@@ -233,9 +234,32 @@
     var key = cur.id + '|' + sel.size + '|' + sel.color;
     var row = cart.filter(function (r) { return r.key === key; })[0];
     if (row) row.qty = Math.min(9, row.qty + 1); else cart.push({ key: key, id: cur.id, size: sel.size, color: sel.color, qty: 1 });
+    lastAdded = key;
+    flyToCart();
     save(); hide(); toast('Добавлено в корзину: ' + cur.name + ', ' + sel.size);
-    var cc = $('cartCount'); cc.classList.add('pulse'); setTimeout(function () { cc.classList.remove('pulse'); }, 300);
   });
+
+  /* fly-to-cart: a small copy of the photo travels to the bag icon */
+  var lastAdded = null;
+  function flyToCart() {
+    var t = $('pTrack'), slideEl = t.children[curIndex()] || t.children[0], bag = $('cartOpen');
+    var bump = function () {
+      bag.classList.remove('hit'); void bag.offsetWidth; bag.classList.add('hit');
+      var cc = $('cartCount'); cc.classList.add('pulse'); setTimeout(function () { cc.classList.remove('pulse'); }, 300);
+    };
+    if (!slideEl || !document.body.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { bump(); return; }
+    var a = slideEl.getBoundingClientRect(), b = bag.getBoundingClientRect();
+    var size = Math.min(a.width, 220), fly = slideEl.cloneNode(true);
+    fly.classList.add('fly');
+    fly.style.cssText += ';left:' + (a.left + (a.width - size) / 2) + 'px;top:' + (a.top + (a.height - size * 1.33) / 2) + 'px;width:' + size + 'px;height:' + size * 1.33 + 'px;--tone:' + C[sel.color][1];
+    document.body.appendChild(fly);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    fly.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1, borderRadius: '12px' },
+      { transform: 'translate(' + dx * 0.55 + 'px,' + (dy * 0.55 - 80) + 'px) scale(.45)', opacity: 1, borderRadius: '30px', offset: 0.55 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.08)', opacity: 0.2, borderRadius: '50%' }
+    ], { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () { fly.remove(); bump(); };
+  }
 
   /* cart */
   function save() { try { localStorage.setItem(LS, JSON.stringify(cart)); } catch (e) {} drawCart(); }
@@ -246,7 +270,7 @@
     $('cartOpen').setAttribute('aria-label', 'Открыть корзину, товаров: ' + count);
     $('cartList').innerHTML = cart.map(function (r) {
       var p = byId(r.id);
-      return '<li class="ci" data-key="' + r.key + '">' + ph('', C[r.color][1], '', U(p.img[0], 200), p.name) +
+      return '<li class="ci' + (r.key === lastAdded ? ' new' : '') + '" data-key="' + r.key + '">' + ph('', C[r.color][1], '', U(p.img[0], 200), p.name) +
         '<div><p class="ci-name">' + p.name + '</p><p class="ci-meta">' + C[r.color][0] + ', размер ' + r.size + '</p>' +
         '<div class="qty"><button type="button" data-q="-1" aria-label="Уменьшить">-</button><span>' + r.qty + '</span><button type="button" data-q="1" aria-label="Увеличить">+</button></div></div>' +
         '<div class="ci-right"><span class="ci-price">' + rub(p.price * r.qty) + '</span><button type="button" class="ci-del">Удалить</button></div></li>';
@@ -263,7 +287,8 @@
     if (q) { r.qty += +q.dataset.q; if (r.qty < 1) r.qty = 1; if (r.qty > 9) r.qty = 9; save(); }
     if (e.target.closest('.ci-del')) { cart = cart.filter(function (x) { return x !== r; }); save(); }
   });
-  $('cartOpen').addEventListener('click', function () { show($('cart')); });
+  $('cartOpen').addEventListener('click', function () { show($('cart')); setTimeout(function () { lastAdded = null; }, 700); });
+  document.querySelector('[data-look]').addEventListener('click', function () { openProduct(+this.dataset.look); });
 
   /* checkout */
   var co = $('coForm');

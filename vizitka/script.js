@@ -4,13 +4,22 @@
   var burger = document.getElementById('burger');
 
   // header background on scroll
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  var fab = document.getElementById('fab'), bookSec = document.getElementById('book');
+  function onScroll() {
+    var y = window.scrollY, on = y > 40;
+    header.classList.toggle('scrolled', on); header.classList.toggle('glass', on);
+    if (fab) {
+      var b = bookSec.getBoundingClientRect();
+      fab.classList.toggle('show', y > window.innerHeight * 0.6 && !(b.top < window.innerHeight && b.bottom > 0));
+    }
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   // mobile menu
   function setMenu(open) {
     nav.classList.toggle('open', open);
+    header.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     document.body.style.overflow = open ? 'hidden' : '';
@@ -32,6 +41,9 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // stagger index for menu rows
+  document.querySelectorAll('.price-list').forEach(function (ul) { Array.prototype.forEach.call(ul.children, function (li, i) { li.style.setProperty('--i', i); }); });
+
   // menu tabs
   var tabs = document.querySelectorAll('.tabs [role="tab"]');
   var panels = document.querySelectorAll('.menu-panel');
@@ -39,6 +51,7 @@
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
       panels.forEach(function (p) { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+      tab.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'cubic-bezier(.16,1,.3,1)' });
     });
   });
 
