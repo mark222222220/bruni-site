@@ -90,7 +90,8 @@ void main(){
 
   // --- фон: почти чёрный, лёгкая виньетка и зерно ---
   vec2 sp = gl_FragCoord.xy / uRes;
-  vec3 col = vec3(0.035, 0.035, 0.04) * (1.0 - 0.55 * length(sp - vec2(0.5, 0.55)));
+  float bgMask = smoothstep(0.62, 0.12, length(sp - vec2(0.5, 0.55)));   // к краям ровно в чёрный - без шва с полосой браузера
+  vec3 col = vec3(0.035, 0.035, 0.04) * bgMask;
 
   // --- тёмная аура и дымка вокруг ---
   float out_ = max(d, 0.0);
@@ -168,7 +169,7 @@ void main(){
     col = mix(col, ball, inside);
   }
 
-  col += (hash(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.018;   // зерно
+  col += (hash(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.018 * max(bgMask, inside);   // зерно
   gl_FragColor = vec4(max(col, 0.0), 1.0);
 }
 `;

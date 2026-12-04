@@ -1,4 +1,4 @@
-import { Orb } from './orb.js?v=1796405322';
+import { Orb } from './orb.js?v=1796406022';
 
 // =====================================================================
 // настройки
@@ -86,7 +86,10 @@ const PREFS_KEY = 'golos.prefs.v1';
 let keys = store.get(KEYS_KEY, null);
 let chat = store.get(CHAT_KEY, []);            // [{ role, text, via, ts }]
 let memory = store.get(MEMORY_KEY, []);        // ['любит кофе без сахара', ...]
-let prefs = { speakTyped: true, voiceModel: 'fast', ...store.get(PREFS_KEY, {}) };
+const DEFAULT_ABOUT = 'мы с тобой вместе делаем этот сайт - моего голосового помощника: чёрный шар из жидкого стекла, '
+  + 'голос через elevenlabs, мозги - claude, память и текстовый чат. живёт на github pages, код в репозитории bruni-site, '
+  + 'правки вносим через claude code. если спрошу про сайт, шар, голос или вибрацию - речь про это.';
+let prefs = { speakTyped: true, voiceModel: 'fast', about: DEFAULT_ABOUT, ...store.get(PREFS_KEY, {}) };
 
 const saveChat = () => store.set(CHAT_KEY, chat.slice(-CHAT_LIMIT));
 const saveMemory = () => store.set(MEMORY_KEY, memory.slice(-MEMORY_LIMIT));
@@ -124,6 +127,7 @@ function openKeys() {
   keysForm.voice.value = keys?.voice ?? '';
   keysForm.city.value = keys?.city ?? '';
   keysForm.voiceModel.value = prefs.voiceModel;
+  keysForm.about.value = prefs.about ?? '';
   renderMemory();
   keysDlg.showModal();
 }
@@ -136,6 +140,7 @@ keysForm.addEventListener('submit', () => {
   };
   store.set(KEYS_KEY, keys);
   prefs.voiceModel = keysForm.voiceModel.value;
+  prefs.about = keysForm.about.value.trim();
   savePrefs();
   const warn = [];
   if (!keys.anthropic.startsWith('sk-ant-')) warn.push('ключ anthropic должен начинаться с sk-ant-');
@@ -488,7 +493,8 @@ function contextNote() {
   const now = new Date().toLocaleString('ru-RU', { dateStyle: 'full', timeStyle: 'short' });
   const city = keys?.city ? ` пользователь в городе ${keys.city}.` : '';
   const mem = memory.length ? `\nдолгая память о пользователе:\n- ${memory.join('\n- ')}` : '\nдолгая память пока пустая.';
-  return `сейчас ${now}, часовой пояс ${TZ}.${city}${mem}`;
+  const about = prefs.about ? `\nо пользователе и ваших общих делах (он написал сам):\n${prefs.about}` : '';
+  return `сейчас ${now}, часовой пояс ${TZ}.${city}${about}${mem}`;
 }
 
 // один запрос к claude в потоке. текст отдаёт по кусочкам в onText, в конце - собранное сообщение

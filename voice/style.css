@@ -219,6 +219,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .speak.off { color: var(--faint); }
 
 /* ---------- настройки: голос и память ---------- */
+.keys textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 14px; resize: vertical; min-height: 90px;
+  background: rgba(0,0,0,.45); color: #fff; border: 1px solid rgba(255,255,255,.1);
+  font: 400 16px/1.4 inherit; font-family: inherit; letter-spacing: 0; -webkit-user-select: text; user-select: text;
+}
+.keys textarea:focus { outline: none; border-color: rgba(255,255,255,.35); }
 .keys select {
   display: block; width: 100%; margin-top: 6px; appearance: none; -webkit-appearance: none;
   background: rgba(0,0,0,.45); color: #fff;
