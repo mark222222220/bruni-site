@@ -114,7 +114,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hint { font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.22); text-align: center; transition: opacity .4s; }
 .app:not([data-phase="idle"]) .hint { opacity: 0; }
 
-.haptic { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; left: -100px; }
 
 /* ---------- ключи ---------- */
 .keys {

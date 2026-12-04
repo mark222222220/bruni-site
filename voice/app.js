@@ -1,4 +1,4 @@
-import { Orb } from './orb.js?v=1796404480';
+import { Orb } from './orb.js?v=1796404600';
 
 // ---------- настройки ----------
 const CLAUDE_MODEL = 'claude-sonnet-5-5';
@@ -105,11 +105,38 @@ function showError(msg) {
 toggleEl.addEventListener('click', () => { folded = true; renderCard(); });
 unfoldEl.addEventListener('click', () => { folded = false; renderCard(); });
 
-// тактильный отклик: андроид - vibrate, айфон (ios 18+) - щелчок переключателя-switch
-const hapticEl = $('haptic');
-function buzz(pattern) {
-  if (navigator.vibrate) navigator.vibrate(pattern);
-  else hapticEl.click();
+// ---------- вибрация ----------
+// андроид: настоящий вибромотор через navigator.vibrate - можно что угодно и когда угодно.
+// айфон: safari вибрацию сайтам не даёт. единственная лазейка (ios 18+) - щелчок
+// переключателя <input switch> даёт тактильный "тик", но только в момент отпускания пальца.
+const canVibrate = typeof navigator.vibrate === 'function';
+function iosTick() {
+  const label = document.createElement('label');
+  label.setAttribute('aria-hidden', 'true');
+  label.style.display = 'none';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.setAttribute('switch', '');
+  label.appendChild(input);
+  document.head.appendChild(label);
+  label.click();
+  label.remove();
+}
+// серия тиков: на айфоне ощущается как короткая дрожь
+function iosBurst(count, gap = 55) {
+  if (canVibrate) return;
+  iosTick();
+  for (let i = 1; i < count; i++) setTimeout(iosTick, i * gap);
+}
+const PATTERNS = {
+  press: 22,                 // нажал шар
+  lock: [14, 50, 14],        // тап - слушаю без рук
+  send: [10, 35, 10, 35, 18],// отпустил - улетело
+  start: [35, 40, 20],       // она заговорила
+  error: [40, 70, 40],
+};
+function buzz(kind) {
+  if (canVibrate) navigator.vibrate(PATTERNS[kind] ?? 15);
 }
 
 // ---------- звук: один AudioContext, разблокируется касанием ----------
@@ -195,9 +222,9 @@ function tick() {
   app.style.setProperty('--lvl', level.toFixed(3));
   orb.setLevel(level);
   // андроид: шар "дрожит" и в руке, пока громко говоришь
-  if (phase === 'listening' && navigator.vibrate && level > 0.3 && performance.now() - lastPulse > 140) {
+  if (canVibrate && (phase === 'listening' || phase === 'speaking') && level > 0.3 && performance.now() - lastPulse > 140) {
     lastPulse = performance.now();
-    navigator.vibrate(Math.round(6 + level * 14));
+    navigator.vibrate(Math.round(6 + level * (phase === 'listening' ? 14 : 10)));
   }
   requestAnimationFrame(tick);
 }
@@ -222,7 +249,7 @@ async function startListening() {
   audio();
   if (!voice.paused) voice.pause(); // перебиваю - норм
   showError('');
-  buzz(12);
+  buzz('press');
   go('listening');
 
   audioSession('play-and-record');
@@ -268,7 +295,7 @@ async function stopListening() {
   if (phase !== 'listening') return;
   locked = false;
   unlockAudio();
-  buzz(8);
+  buzz('send');
   go('thinking');
   try {
     try { await starting; } catch { return; }
@@ -292,7 +319,7 @@ async function stopListening() {
     await play(mp3);
   } catch (e) {
     showError(String(e?.message ?? e));
-    buzz([30, 60, 30]);
+    buzz('error');
     go('idle');
   }
 }
@@ -419,7 +446,7 @@ async function play(arrayBuffer) {
     });
     showError('');
   }
-  buzz(15);
+  buzz('start');
   go('speaking');
 }
 
@@ -427,6 +454,7 @@ async function play(arrayBuffer) {
 const TAP_MS = 260;
 let downAt = 0;
 let ignoreUp = false;
+let sentOnDown = false;
 let activePointer = null;
 
 orbCanvas.addEventListener('pointerdown', (e) => {
@@ -439,6 +467,7 @@ orbCanvas.addEventListener('pointerdown', (e) => {
   if (phase === 'listening' && locked) {
     // второй тап в режиме без рук - отправляем
     ignoreUp = true;
+    sentOnDown = true;
     stopListening();
     return;
   }
@@ -452,16 +481,22 @@ function release(e) {
   if (e.pointerId !== activePointer) return;
   activePointer = null;
   orb.setPressed(false);
-  if (ignoreUp) { ignoreUp = false; return; }
+  if (ignoreUp) {
+    ignoreUp = false;
+    if (sentOnDown) { sentOnDown = false; iosBurst(3); } // второй тап отправил вопрос
+    return;
+  }
   if (phase !== 'listening') return;
   if (performance.now() - downAt < TAP_MS) {
     // короткий тап: продолжаем слушать без пальца
     locked = true;
     unlockAudio();
-    buzz(10);
+    buzz('lock');
+    iosBurst(2);
     go('listening');
     return;
   }
+  iosBurst(3);
   stopListening();
 }
 for (const ev of ['pointerup', 'pointercancel']) orbCanvas.addEventListener(ev, release);
