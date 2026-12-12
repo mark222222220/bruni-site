@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX — автосалон в Симферополе</title>
+<link rel="stylesheet" href="style.css">
+<header><a class="logo" href="#"><i></i>APEX</a><nav><a href="#cars">Автомобили</a><button onclick="info.showModal()">О салоне</button><button onclick="contact()">Контакты</button></nav><button class="fav" onclick="favorites()"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/></svg><span id="count">0</span></button><button class="outline" onclick="contact()">Обратный звонок</button><button id="burger" aria-label="Меню" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></header>
+<main>
+<section id="hero">
+<img id="cover" alt="">
+<div class="copy"><small>Выбор салона</small><h1 id="model"></h1><p id="spec"></p><strong id="price"></strong><button class="primary" onclick="view(slide)">Смотреть в 3D <span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button></div>
+<div class="controls"><button aria-label="Назад" onclick="show(slide+2)">←</button><button aria-label="Вперёд" onclick="show(slide+1)">→</button><b id="num"></b><div class="track"><div id="progress"></div></div>03</div>
+</section>
+<section id="cars"><div class="row"><h2>Автомобили в наличии <sup id="total"></sup></h2><select id="sort" aria-label="Сортировка" onchange="render()"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option><option>Сначала новее</option></select></div>
+<div id="tabs"></div><div id="grid"></div></section>
+</main><footer>© APEX • Демо автосалона, Симферополь <button onclick="info.showModal()">О салоне</button></footer>
+<dialog id="viewer"><button class="close" aria-label="Закрыть" onclick="viewer.close()">×</button><h2 id="title3"></h2><div id="stage"></div>
+<div class="hint">Вращайте пальцем или мышью · Масштаб меняется щипком или колёсиком</div><div id="parts"></div><div id="detail"></div><div class="row"><strong id="cost"></strong><button class="primary" onclick="contact()">Записаться на тест-драйв</button></div><p class="note">Упрощённая 3D-модель. Детали могут отличаться от фотографии.</p></dialog>
+<dialog id="info"><button class="close" aria-label="Закрыть" onclick="info.close()">×</button><h2>APEX</h2><p>Демонстрационный автосалон в Симферополе. В каталоге можно сравнить цены, сохранить понравившиеся машины и осмотреть их в 3D.</p><p>Цены, комплектации и график работы приведены для примера. Фотографии с Unsplash.</p><button class="primary" onclick="info.close();contact()">Контакты</button></dialog>
+<dialog id="form"><button class="close" aria-label="Закрыть" onclick="form.close()">×</button><h2 id="action"></h2><p>Симферополь · ежедневно с 9 до 20</p><form onsubmit="event.preventDefault();this.hidden=true;done.hidden=false"><input required placeholder="Имя" aria-label="Имя"><input type="tel" required pattern=".*[0-9].*" placeholder="Телефон" aria-label="Телефон"><p>Демо-форма. Данные не отправляются.</p><button class="primary">Проверить заявку</button></form><p id="done" hidden>Заявка заполнена. В демоверсии звонок не оформляется.</p></dialog>
+<script src="app.js"></script><script defer src="vendor/three.min.js"></script><script defer src="studio.js"></script><script defer src="model.js"></script></html>
