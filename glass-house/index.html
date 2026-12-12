@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как делают стеклопакеты — Гласс-Хаус Крым</title>
+<meta name="description" content="За 28 секунд пройдите путь стеклопакета от раскроя до проверки качества в цехе «Гласс-Хаус Крым».">
+<meta property="og:image" content="https://mark222222220.github.io/bruni-site/glass-house/poster.jpg">
+<meta name="theme-color" content="#09151c">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5fafc;background:radial-gradient(ellipse at 75% 40%,#142e37,transparent 65%),#09151c;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(92vw,1160px,calc((100svh - 160px)*1.778));padding:24px 0}
+header,footer,.brand,a{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}header{margin-bottom:20px}footer{margin-top:18px}h1{font-size:clamp(18px,2.1vw,28px);font-weight:550;letter-spacing:-.035em;margin:0}span,a{color:#b4cad1;font-size:14px}a{text-decoration:none;gap:7px;padding:8px 0;white-space:nowrap}a:hover{color:white}
+figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:black;box-shadow:0 12px 42px #0004}
+video{display:block;width:100%;aspect-ratio:16/9}button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(#071c2422,#06151c55);display:grid;place-items:center}button[hidden]{display:none}button:focus-visible{outline:3px solid #85f7df;outline-offset:-4px}button svg{width:clamp(64px,8vw,92px);border-radius:100%;background:#eefefbea;color:#092530;transition:transform .2s}button:hover svg{transform:scale(1.06)}
+@media(max-width:720px),(max-height:530px){main{width:94vw;padding:16px 0}footer{align-items:flex-start;flex-direction:column;gap:4px}header{margin-bottom:14px}span,a{font-size:13px}.brand{gap:7px}footer{margin-top:12px}}
+@media(orientation:landscape) and (max-height:530px){main{width:min(100vw,177.78svh);padding:0}header,footer{display:none}figure{border-radius:0}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#66e5cf" d="M7 6l6-3-5 23-6 3z"/><path fill="#b3eee9" d="M16 6l6-3-5 23-6 3z"/><path fill="white" d="M25 6l6-3-5 23-6 3z"/></svg><h1>Гласс-Хаус Крым</h1></div><span>Евпатория</span></header>
+<figure><video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4" aria-label="Как делают стеклопакеты"></video>
+<button hidden aria-label="Смотреть ролик"><svg viewBox="0 0 80 80"><path d="M32 24L57 40 32 56Z" fill="currentColor"/></svg></button></figure>
+<footer><span>Как делают стеклопакеты · 3D-визуализация · 0:28</span>
+<a href="film.mp4" download="GlassHouseCrimea.mp4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать видео</a></footer>
+</main><script>
+const v=document.querySelector('video'), btn=document.querySelector('button');
+function initial(){v.controls=false;btn.hidden=false}
+function show(){btn.hidden=true;v.controls=true}
+btn.onclick=()=>{show();v.play().catch(show)};
+v.onplay=show;v.onended=initial;v.onerror=show;if(!v.error)initial()
+</script></body></html>
